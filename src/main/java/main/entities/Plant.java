@@ -1,6 +1,5 @@
 package main.entities;
 
-import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -24,8 +23,8 @@ public class Plant extends Entity {
 
     private final double growthThreshold = 1.0;
 
-    public Plant(String name, double mass) {
-        super(name, mass);
+    public Plant(String name, double mass, int x, int y) {
+        super(name, mass, x, y);
         this.bonusOxygen = youngOxygen;
         this.maturity = youngLevel;
     }

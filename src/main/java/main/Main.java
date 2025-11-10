@@ -7,6 +7,7 @@ import fileio.CommandInput;
 import fileio.InputLoader;
 import fileio.SimulationInput;
 import fileio.TerritorySectionParamsInput;
+import main.entities.Plant;
 
 import java.io.File;
 import java.io.IOException;
@@ -79,6 +80,9 @@ public final class Main {
                     break;
             }
         }
+
+        Plant plant = new Flow("salut", 3.4, 1, 2);
+
 
         File outputFile = new File(outputPath);
         outputFile.getParentFile().mkdirs();
