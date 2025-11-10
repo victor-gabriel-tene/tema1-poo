@@ -81,9 +81,6 @@ public final class Main {
             }
         }
 
-        Plant plant = new Flow("salut", 3.4, 1, 2);
-
-
         File outputFile = new File(outputPath);
         outputFile.getParentFile().mkdirs();
         WRITER.writeValue(outputFile, output);

@@ -6,45 +6,56 @@ import lombok.Setter;
 @Getter
 @Setter
 public class Plant extends Entity {
+    private enum MaturityLevel {
+        YOUNG_LEVEL,
+        MATURE_LEVEL,
+        OLD_LEVEL,
+        DEAD_LEVEL
+    }
+
     private double baseOxygen;
     private double bonusOxygen;
     private double blockPossibility;
-    private int maturity;
+    private MaturityLevel maturity;
     private double growthFactor = 0.0;
 
-    private final int youngLevel = 1;
-    private final int matureLevel = 2;
-    private final int oldLevel = 3;
-    private final int deadLevel = 4;
+    private final double YOUNG_OXYGEN = 0.2;
+    private final double MATURE_OXYGEN = 0.7;
+    private final double OLD_OXYGEN = 0.4;
 
-    private final double youngOxygen = 0.2;
-    private final double matureOxygen = 0.7;
-    private final double oldOxygen = 0.4;
-
-    private final double growthThreshold = 1.0;
+    private final double GROWTH_THRESHOLD = 1.0;
 
     public Plant(String name, double mass, int x, int y) {
         super(name, mass, x, y);
-        this.bonusOxygen = youngOxygen;
-        this.maturity = youngLevel;
+        this.bonusOxygen = YOUNG_OXYGEN;
+        this.maturity = MaturityLevel.YOUNG_LEVEL;
     }
 
     public boolean grow() {
-        if (this.growthFactor > growthThreshold) {
-            maturity++;
+        if (this.maturity == MaturityLevel.DEAD_LEVEL) {
+            return true;
+        }
 
-            if (maturity == matureLevel) {
-                this.bonusOxygen = matureOxygen;
-            } else if (maturity == oldLevel) {
-                this.bonusOxygen = oldOxygen;
+        if (this.growthFactor > GROWTH_THRESHOLD) {
+            maturity = MaturityLevel.values()[maturity.ordinal() + 1];
+
+            if (maturity == MaturityLevel.MATURE_LEVEL) {
+                this.bonusOxygen = MATURE_OXYGEN;
+            } else if (maturity == MaturityLevel.OLD_LEVEL) {
+                this.bonusOxygen = OLD_OXYGEN;
             }
 
-            return maturity == deadLevel;
+            return maturity == MaturityLevel.DEAD_LEVEL;
         }
+
         return false;
     }
 
     public double getOxygenLevel() {
+        if (maturity == MaturityLevel.DEAD_LEVEL) {
+            return 0.0;
+        }
+
         return baseOxygen + bonusOxygen;
     }
 }
