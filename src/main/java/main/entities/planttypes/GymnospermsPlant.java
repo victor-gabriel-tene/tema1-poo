@@ -6,6 +6,6 @@ public class GymnospermsPlant extends Plant {
     public GymnospermsPlant(String name, double mass, int x, int y) {
         super(name, mass, x, y);
         super.setBaseOxygen(0);
-        super.setBlockPossibility(0.6);
+        super.setBlockProbability(0.6);
     }
 }

@@ -15,7 +15,7 @@ public class Plant extends Entity {
 
     private double baseOxygen;
     private double bonusOxygen;
-    private double blockPossibility;
+    private double blockProbability;
     private MaturityLevel maturity;
     private double growthFactor = 0.0;
 

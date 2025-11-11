@@ -6,6 +6,6 @@ public class FloweringPlant extends Plant {
     public FloweringPlant(String name, double mass, int x, int y) {
         super(name, mass, x, y);
         super.setBaseOxygen(6.0);
-        super.setBlockPossibility(0.9);
+        super.setBlockProbability(0.9);
     }
 }

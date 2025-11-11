@@ -1,0 +1,20 @@
+package main.entities.soiltypes;
+
+import lombok.Getter;
+import lombok.Setter;
+import main.entities.Soil;
+
+@Getter
+@Setter
+public class ForestSoil extends Soil {
+    private double leafLitter;
+
+    public ForestSoil(String name, double mass, int x, int y, double nitrogen, double waterRetention, double soilpH,
+                      double organicMatter, double leafLitter) {
+        super(name, mass, x, y, nitrogen, waterRetention, soilpH, organicMatter);
+        this.leafLitter = leafLitter;
+
+        super.setSoilQuality((nitrogen * 1.2) + (organicMatter * 2) + (waterRetention * 1.5) + (leafLitter * 0.3));
+        super.setBlockProbability((waterRetention * 0.6 + leafLitter * 0.4) / 80 * 100);
+    }
+}

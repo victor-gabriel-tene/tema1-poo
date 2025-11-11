@@ -1,0 +1,20 @@
+package main.entities.soiltypes;
+
+import lombok.Getter;
+import lombok.Setter;
+import main.entities.Soil;
+
+@Getter
+@Setter
+public class DesertSoil extends Soil {
+    private double salinity;
+
+    public DesertSoil(String name, double mass, int x, int y, double nitrogen, double waterRetention, double soilpH,
+                     double organicMatter, double salinity) {
+        super(name, mass, x, y, nitrogen, waterRetention, soilpH, organicMatter);
+        this.salinity = salinity;
+
+        super.setSoilQuality((nitrogen * 0.5) + (waterRetention * 0.3) - (salinity * 2));
+        super.setBlockProbability((100 - waterRetention + salinity) / 100 * 100);
+    }
+}
