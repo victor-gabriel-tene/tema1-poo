@@ -41,14 +41,4 @@ public class Water extends Entity {
                 + 0.15 * contaminantScore
                 + 0.2 * frozenScore) * 100;
     }
-
-    public String interpretWaterQuality() {
-        if (this.waterQuality < 40) {
-            return "Poor";
-        }
-        if (this.waterQuality < 70) {
-            return "Moderate";
-        }
-        return "Good";
-    }
 }

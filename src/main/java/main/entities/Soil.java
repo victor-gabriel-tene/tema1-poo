@@ -21,23 +21,4 @@ public class Soil extends Entity {
         this.soilpH = soilpH;
         this.organicMatter = organicMatter;
     }
-
-    private double normalizeScore() {
-        return Math.max(0, Math.min(100, soilQuality));
-    }
-
-    private double roundScore(double score) {
-        return Math.round(score * 100.0) / 100.0;
-    }
-
-    public String interpretSoilQuality() {
-        final double score = roundScore(this.normalizeScore());
-        if (score < 40) {
-            return "Poor";
-        }
-        if (score < 70) {
-            return "Moderate";
-        }
-        return "Good";
-    }
 }

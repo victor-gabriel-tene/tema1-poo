@@ -2,6 +2,7 @@ package main.entities.soiltypes;
 
 import lombok.Getter;
 import lombok.Setter;
+import main.entities.Entity;
 import main.entities.Soil;
 
 @Getter
@@ -15,6 +16,8 @@ public class TundraSoil extends Soil {
         this.permafrostDepth = permafrostDepth;
 
         super.setSoilQuality((nitrogen * 0.7) + (organicMatter * 0.5) - (permafrostDepth * 1.5));
+        super.setSoilQuality(Entity.roundScore(Entity.normalizeScore(super.getSoilQuality())));
+
         super.setBlockProbability((50 - permafrostDepth) / 50 * 100);
     }
 }

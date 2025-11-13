@@ -2,6 +2,7 @@ package main.entities.soiltypes;
 
 import lombok.Getter;
 import lombok.Setter;
+import main.entities.Entity;
 import main.entities.Soil;
 
 @Getter
@@ -15,6 +16,8 @@ public class SwampSoil extends Soil {
         this.waterLogging = waterLogging;
 
         super.setSoilQuality((nitrogen * 1.1) + (organicMatter * 2.2) - (waterLogging * 5));
+        super.setSoilQuality(Entity.roundScore(Entity.normalizeScore(super.getSoilQuality())));
+
         super.setBlockProbability(waterLogging * 10);
     }
 }

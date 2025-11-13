@@ -2,6 +2,7 @@ package main.entities.soiltypes;
 
 import lombok.Getter;
 import lombok.Setter;
+import main.entities.Entity;
 import main.entities.Soil;
 
 @Getter
@@ -15,6 +16,8 @@ public class GrasslandSoil extends Soil {
         this.rootDensity = rootDensity;
 
         super.setSoilQuality((nitrogen * 1.3) + (organicMatter * 1.5) + (rootDensity * 0.8));
+        super.setSoilQuality(Entity.roundScore(Entity.normalizeScore(super.getSoilQuality())));
+
         super.setBlockProbability(((50 - rootDensity) + waterRetention * 0.5) / 75 * 100);
     }
 }

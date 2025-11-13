@@ -2,6 +2,7 @@ package main.entities.soiltypes;
 
 import lombok.Getter;
 import lombok.Setter;
+import main.entities.Entity;
 import main.entities.Soil;
 
 @Getter
@@ -15,6 +16,8 @@ public class DesertSoil extends Soil {
         this.salinity = salinity;
 
         super.setSoilQuality((nitrogen * 0.5) + (waterRetention * 0.3) - (salinity * 2));
+        super.setSoilQuality(Entity.roundScore(Entity.normalizeScore(super.getSoilQuality())));
+
         super.setBlockProbability((100 - waterRetention + salinity) / 100 * 100);
     }
 }
