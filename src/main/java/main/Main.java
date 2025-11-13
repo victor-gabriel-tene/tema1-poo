@@ -5,9 +5,10 @@ import com.fasterxml.jackson.databind.ObjectWriter;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import fileio.*;
 import main.computing.map.Cell;
+import main.entities.Air;
 import main.entities.Soil;
-import main.entities.soiltypes.DesertSoil;
-import main.entities.soiltypes.ForestSoil;
+import main.entities.airtypes.*;
+import main.entities.soiltypes.*;
 
 import java.io.File;
 import java.io.IOException;
@@ -79,6 +80,56 @@ public final class Main {
                 double permafrostDepth = soilInput.getPermafrostDepth();
                 double rootDensity = soilInput.getRootDensity();
                 double salinity = soilInput.getSalinity();
+
+                for (PairInput pairInput : soilInput.getSections()) {
+                    Soil soil = switch (type) {
+                        case "DesertSoil" -> new DesertSoil(name, mass, nitrogen, waterRetention, soilpH, organicMatter,
+                                salinity);
+                        case "ForestSoil" -> new ForestSoil(name, mass, nitrogen, waterRetention, soilpH, organicMatter,
+                                leafLitter);
+                        case "GrasslandSoil" -> new GrasslandSoil(name, mass, nitrogen, waterRetention, soilpH,
+                                organicMatter, rootDensity);
+                        case "SwampSoil" -> new SwampSoil(name, mass, nitrogen, waterRetention, soilpH, organicMatter,
+                                waterLogging);
+                        case "TundraSoil" -> new TundraSoil(name, mass, nitrogen, waterRetention, soilpH, organicMatter,
+                                permafrostDepth);
+                        default -> null;
+                    };
+
+                    map[pairInput.getX()][pairInput.getY()].setSoil(soil);
+                }
+            }
+
+            for (AirInput airInput : territory.getAir()) {
+                String type = airInput.getType();
+                String name = airInput.getName();
+                double mass = airInput.getMass();
+                double humidity = airInput.getHumidity();
+                double temperature = airInput.getTemperature();
+                double oxygenLevel = airInput.getOxygenLevel();
+                double altitude = airInput.getAltitude();
+                double pollenLevel = airInput.getPollenLevel();
+                double co2Level = airInput.getCo2Level();
+                double iceCrystalConcentration = airInput.getIceCrystalConcentration();
+                double dustParticles = airInput.getDustParticles();
+
+                for (PairInput pairInput : airInput.getSections()) {
+                    Air air = switch (type) {
+                        case "DesertAir" -> new DesertAir(name, mass, humidity, temperature, oxygenLevel,
+                                dustParticles);
+                        case "MountainAir" -> new MontainAir(name, mass, humidity, temperature, oxygenLevel,
+                                altitude);
+                        case "PolarAir" -> new PolarAir(name, mass, humidity, temperature, oxygenLevel,
+                                iceCrystalConcentration);
+                        case "TemperateAir" -> new TemperateAir(name, mass, humidity, temperature, oxygenLevel,
+                                pollenLevel);
+                        case "TropicalAir" -> new TropicalAir(name, mass, humidity, temperature, oxygenLevel,
+                                co2Level);
+                        default -> null;
+                    };
+
+                    map[pairInput.getX()][pairInput.getY()].setAir(air);
+                }
             }
         }
 
