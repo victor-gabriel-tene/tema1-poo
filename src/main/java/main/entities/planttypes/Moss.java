@@ -3,8 +3,8 @@ package main.entities.planttypes;
 import main.entities.Plant;
 
 public class Moss extends Plant {
-    public Moss(String name, double mass, int x, int y) {
-        super(name, mass, x, y);
+    public Moss(String name, double mass) {
+        super(name, mass);
         super.setBaseOxygen(0.8);
         super.setBlockProbability(0.4);
     }

@@ -10,9 +10,9 @@ import main.entities.Soil;
 public class DesertSoil extends Soil {
     private double salinity;
 
-    public DesertSoil(String name, double mass, int x, int y, double nitrogen, double waterRetention, double soilpH,
+    public DesertSoil(String name, double mass, double nitrogen, double waterRetention, double soilpH,
                      double organicMatter, double salinity) {
-        super(name, mass, x, y, nitrogen, waterRetention, soilpH, organicMatter);
+        super(name, mass, nitrogen, waterRetention, soilpH, organicMatter);
         this.salinity = salinity;
 
         super.setSoilQuality((nitrogen * 0.5) + (waterRetention * 0.3) - (salinity * 2));

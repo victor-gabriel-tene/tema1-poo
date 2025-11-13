@@ -3,16 +3,15 @@ package main;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
 import com.fasterxml.jackson.databind.node.ArrayNode;
-import fileio.CommandInput;
-import fileio.InputLoader;
-import fileio.SimulationInput;
-import fileio.TerritorySectionParamsInput;
-import main.entities.Plant;
+import fileio.*;
+import main.computing.map.Cell;
+import main.entities.Soil;
+import main.entities.soiltypes.DesertSoil;
+import main.entities.soiltypes.ForestSoil;
 
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Comparator;
 
 /**
  * The entry point to this homework. It runs the checker that tests your implementation.
@@ -54,7 +53,6 @@ public final class Main {
          *
          */
 
-
         ArrayList<SimulationInput> simulations = inputLoader.getSimulations();
         ArrayList<CommandInput> commands = inputLoader.getCommands();
 
@@ -65,6 +63,23 @@ public final class Main {
 
             int energyPoints = simulation.getEnergyPoints();
             TerritorySectionParamsInput territory = simulation.getTerritorySectionParams();
+
+            Cell[][] map = new Cell[territoryX][territoryY];
+
+            for (SoilInput soilInput : territory.getSoil()) {
+                String type = soilInput.getType();
+                String name = soilInput.getName();
+                double mass = soilInput.getMass();
+                double nitrogen = soilInput.getNitrogen();
+                double waterRetention = soilInput.getWaterRetention();
+                double soilpH = soilInput.getSoilpH();
+                double organicMatter = soilInput.getOrganicMatter();
+                double leafLitter = soilInput.getLeafLitter();
+                double waterLogging = soilInput.getWaterLogging();
+                double permafrostDepth = soilInput.getPermafrostDepth();
+                double rootDensity = soilInput.getRootDensity();
+                double salinity = soilInput.getSalinity();
+            }
         }
 
         for (CommandInput command : commands) {

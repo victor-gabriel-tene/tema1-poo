@@ -13,8 +13,8 @@ public abstract class Air extends Entity {
     private double toxicityAQ;
     private double maxScore;
 
-    public Air(String name, double mass, int x, int y, double humidity, double temperature, double oxygenLevel) {
-        super(name, mass, x, y);
+    public Air(String name, double mass, double humidity, double temperature, double oxygenLevel) {
+        super(name, mass);
 
         this.humidity = humidity;
         this.temperature = temperature;

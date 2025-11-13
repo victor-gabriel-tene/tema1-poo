@@ -13,9 +13,9 @@ public class Soil extends Entity {
     private double soilQuality;
     private double blockProbability;
 
-    public Soil(String name, double mass, int x, int y, double nitrogen, double waterRetention, double soilpH,
+    public Soil(String name, double mass, double nitrogen, double waterRetention, double soilpH,
                 double organicMatter) {
-        super(name, mass, x, y);
+        super(name, mass);
         this.nitrogen = nitrogen;
         this.waterRetention = waterRetention;
         this.soilpH = soilpH;

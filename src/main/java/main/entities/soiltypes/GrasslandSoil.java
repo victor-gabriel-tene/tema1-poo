@@ -10,9 +10,9 @@ import main.entities.Soil;
 public class GrasslandSoil extends Soil {
     private double rootDensity;
 
-    public GrasslandSoil(String name, double mass, int x, int y, double nitrogen, double waterRetention, double soilpH,
+    public GrasslandSoil(String name, double mass, double nitrogen, double waterRetention, double soilpH,
                       double organicMatter, double rootDensity) {
-        super(name, mass, x, y, nitrogen, waterRetention, soilpH, organicMatter);
+        super(name, mass, nitrogen, waterRetention, soilpH, organicMatter);
         this.rootDensity = rootDensity;
 
         super.setSoilQuality((nitrogen * 1.3) + (organicMatter * 1.5) + (rootDensity * 0.8));

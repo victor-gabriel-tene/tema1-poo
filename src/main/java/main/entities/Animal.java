@@ -9,8 +9,8 @@ public class Animal extends Entity {
     private String state;
     private double attackPossibility;
 
-    public Animal(String name, double mass, int x, int y) {
-        super(name, mass, x, y);
+    public Animal(String name, double mass) {
+        super(name, mass);
         this.state = "hungry";
     }
 }

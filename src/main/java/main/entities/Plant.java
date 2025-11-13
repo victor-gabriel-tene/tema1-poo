@@ -25,8 +25,8 @@ public class Plant extends Entity {
 
     private final double GROWTH_THRESHOLD = 1.0;
 
-    public Plant(String name, double mass, int x, int y) {
-        super(name, mass, x, y);
+    public Plant(String name, double mass) {
+        super(name, mass);
         this.bonusOxygen = YOUNG_OXYGEN;
         this.maturity = MaturityLevel.YOUNG_LEVEL;
     }

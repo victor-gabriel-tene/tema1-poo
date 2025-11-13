@@ -11,9 +11,9 @@ public class TropicalAir extends Air {
     private double co2Level;
     final int maxScore = 82;
 
-    public TropicalAir(String name, double mass, int x, int y, double humidity, double temperature, double oxygenLevel,
+    public TropicalAir(String name, double mass, double humidity, double temperature, double oxygenLevel,
                        double co2Level) {
-        super(name, mass, x, y, humidity, temperature, oxygenLevel);
+        super(name, mass, humidity, temperature, oxygenLevel);
         this.co2Level = co2Level;
 
         super.setAirQuality((oxygenLevel * 2) + (humidity * 0.5) - (co2Level * 0.01));

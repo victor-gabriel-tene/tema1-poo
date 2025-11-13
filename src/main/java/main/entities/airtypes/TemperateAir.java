@@ -10,9 +10,9 @@ import main.entities.Entity;
 public class TemperateAir extends Air {
     private double pollenLevel;
 
-    public TemperateAir(String name, double mass, int x, int y, double humidity, double temperature, double oxygenLevel,
+    public TemperateAir(String name, double mass, double humidity, double temperature, double oxygenLevel,
                         double pollenLevel) {
-        super(name, mass, x, y, humidity, temperature, oxygenLevel);
+        super(name, mass, humidity, temperature, oxygenLevel);
         this.pollenLevel = pollenLevel;
 
         super.setAirQuality((oxygenLevel * 2) + (humidity * 0.7) - (pollenLevel * 0.1));

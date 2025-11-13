@@ -10,9 +10,9 @@ import main.entities.Entity;
 public class DesertAir extends Air {
     private double dustParticles;
 
-    public DesertAir(String name, double mass, int x, int y, double humidity, double temperature, double oxygenLevel,
+    public DesertAir(String name, double mass, double humidity, double temperature, double oxygenLevel,
                      double dustParticles) {
-        super(name, mass, x, y, humidity, temperature, oxygenLevel);
+        super(name, mass, humidity, temperature, oxygenLevel);
         this.dustParticles = dustParticles;
 
         super.setAirQuality((oxygenLevel * 2) - (dustParticles * 0.2) - (temperature * 0.3));

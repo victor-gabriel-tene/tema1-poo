@@ -8,14 +8,10 @@ import lombok.Setter;
 public abstract class Entity {
     private String name;
     private double mass;
-    private int x;
-    private int y;
 
-    public Entity(String name, double mass, int x, int y) {
+    public Entity(String name, double mass) {
         this.name = name;
         this.mass = mass;
-        this.x = x;
-        this.y = y;
     }
 
     public static double normalizeScore(double score) {
