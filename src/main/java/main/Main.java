@@ -5,9 +5,14 @@ import com.fasterxml.jackson.databind.ObjectWriter;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import fileio.*;
 import main.computing.map.Cell;
-import main.entities.Air;
-import main.entities.Soil;
+import main.entities.*;
 import main.entities.airtypes.*;
+import main.entities.animaltypes.*;
+import main.entities.planttypes.Algae;
+import main.entities.planttypes.Fern;
+import main.entities.planttypes.Moss;
+import main.entities.planttypes.FloweringPlant;
+import main.entities.planttypes.GymnospermsPlant;
 import main.entities.soiltypes.*;
 
 import java.io.File;
@@ -129,6 +134,61 @@ public final class Main {
                     };
 
                     map[pairInput.getX()][pairInput.getY()].setAir(air);
+                }
+            }
+
+            for (WaterInput waterInput : territory.getWater()) {
+                String type = waterInput.getType();
+                String name = waterInput.getName();
+                double mass = waterInput.getMass();
+                double purity = waterInput.getPurity();
+                double salinity = waterInput.getSalinity();
+                double turbidity = waterInput.getTurbidity();
+                double contaminantIndex =  waterInput.getContaminantIndex();
+                double pH = waterInput.getPH();
+                boolean isFrozen = waterInput.isFrozen();
+
+                for (PairInput pairInput : waterInput.getSections()) {
+                    Water water = new Water(name, mass, purity, salinity, turbidity, contaminantIndex, pH, isFrozen);
+                    map[pairInput.getX()][pairInput.getY()].setWater(water);
+                }
+            }
+
+            for (PlantInput plantInput : territory.getPlants()) {
+                String type = plantInput.getType();
+                String name = plantInput.getName();
+                double mass = plantInput.getMass();
+
+                for (PairInput pairInput : plantInput.getSections()) {
+                    Plant plant = switch (type) {
+                        case "FloweringPlants" -> new FloweringPlant(name, mass);
+                        case "Ferns" -> new Fern(name, mass);
+                        case "Algae" -> new Algae(name, mass);
+                        case "Mosses" -> new Moss(name, mass);
+                        case "GymnospermsPlants" -> new GymnospermsPlant(name, mass);
+                        default -> null;
+                    };
+
+                    map[pairInput.getX()][pairInput.getY()].setPlant(plant);
+                }
+            }
+
+            for (AnimalInput animalInput : territory.getAnimals()) {
+                String type = animalInput.getType();
+                String name = animalInput.getName();
+                double mass = animalInput.getMass();
+
+                for (PairInput pairInput : animalInput.getSections()) {
+                    Animal animal = switch (type) {
+                        case "Carnivores" -> new Carnivores(name, mass);
+                        case "Herbivores" -> new Herbivores(name, mass);
+                        case "Detritivores" -> new Detritivores(name, mass);
+                        case "Omnivores" -> new Omnivores(name, mass);
+                        case "Parasites" -> new Parasites(name, mass);
+                        default -> null;
+                    };
+
+                    map[pairInput.getX()][pairInput.getY()].setAnimal(animal);
                 }
             }
         }
