@@ -26,11 +26,11 @@ public abstract class Entity {
 
     public static String interpretQuality(double score) {
         if (score < 40) {
-            return "Poor";
+            return "poor";
         }
         if (score < 70) {
-            return "Moderate";
+            return "moderate";
         }
-        return "Good";
+        return "good";
     }
 }

@@ -7,8 +7,8 @@ import main.computing.map.Cell;
 
 @Getter
 public class Simulation {
-    private static int simulationId = 0;
-    private static boolean hasStarted = false;
+    private int simulationId = 0;
+    private boolean started = false;
 
     private final InputHandler inputHandler;
     private final OutputHandler outputHandler;
@@ -23,12 +23,12 @@ public class Simulation {
         this.outputHandler = outputHandler;
     }
 
-    public boolean getState() {
-        return hasStarted;
+    public boolean hasStarted() {
+        return started;
     }
 
     public void startSimulation(int timestamp) {
-        if (hasStarted) {
+        if (started) {
             outputHandler.simulationOutput("startSimulation",
                     "ERROR: Simulation already started. Cannot perform action",
                     timestamp);
@@ -39,7 +39,7 @@ public class Simulation {
         territoryY = inputHandler.loadTerritoryY(simulationId);
         energyPoints = inputHandler.loadEnergyPoints(simulationId);
         map = inputHandler.loadMap(territoryX, territoryY, simulationId);
-        hasStarted = true;
+        started = true;
         simulationId++;
 
         outputHandler.simulationOutput("startSimulation",
@@ -48,7 +48,7 @@ public class Simulation {
     }
 
     public void endSimulation(int timestamp) {
-        if (!hasStarted) {
+        if (!started) {
             outputHandler.simulationOutput("endSimulation",
                     "ERROR: Simulation not started. Cannot perform action",
                     timestamp);
@@ -58,7 +58,7 @@ public class Simulation {
         territoryY = 0;
         energyPoints = 0;
         map = null;
-        hasStarted = false;
+        started = false;
 
         outputHandler.simulationOutput("endSimulation",
                 "Simulation has ended.",

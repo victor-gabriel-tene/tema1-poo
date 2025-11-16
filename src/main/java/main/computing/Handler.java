@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import fileio.*;
 import main.computing.commands.Debug;
 import main.computing.commands.Simulation;
+import main.computing.commands.TerraBot;
 import main.computing.io.InputHandler;
 import main.computing.io.OutputHandler;
 import main.entities.*;
@@ -32,6 +33,7 @@ public class Handler {
 
         Simulation simulation = new Simulation(inputHandler, outputHandler);
         Debug debug = new Debug(outputHandler);
+        TerraBot terraBot = new TerraBot();
 
         ArrayList<CommandInput> commands = inputHandler.getCommands();
 
@@ -45,7 +47,10 @@ public class Handler {
                             simulation.startSimulation(timestamp);
                             break;
                         case "printEnvConditions":
-                            debug.printEnvConditions(timestamp, simulation.getMap(), 0, 0);
+                            debug.printEnvConditions(timestamp, simulation, terraBot.getX(), terraBot.getY());
+                            break;
+                        case "printMap":
+                            debug.printMap(timestamp, simulation);
                             break;
                         case "endSimulation":
                             simulation.endSimulation(timestamp);
@@ -60,6 +65,5 @@ public class Handler {
 
             timestamp++;
         }
-
     }
 }

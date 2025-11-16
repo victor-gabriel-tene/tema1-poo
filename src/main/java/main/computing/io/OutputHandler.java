@@ -5,6 +5,8 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import main.computing.map.Cell;
 import main.entities.*;
 
+import java.util.ArrayList;
+
 import static main.Main.MAPPER;
 
 public class OutputHandler {
@@ -29,7 +31,7 @@ public class OutputHandler {
 
         rootNode.put("command", "printEnvConditions");
 
-        ObjectNode envNode = MAPPER.createObjectNode();
+        ObjectNode outputNode = MAPPER.createObjectNode();
 
         // Soil
         ObjectNode soilNode = MAPPER.createObjectNode();
@@ -43,7 +45,7 @@ public class OutputHandler {
         soilNode.put("organicMatter", soil.getOrganicMatter());
         soilNode.put("soilQuality", soil.getSoilQuality());
         soilNode.put(soil.getSpecificPropertyName(), Double.parseDouble(soil.getSpecificPropertyValue()));
-        envNode.set("soil", soilNode);
+        outputNode.set("soil", soilNode);
 
         // Plants
         ObjectNode plantNode = MAPPER.createObjectNode();
@@ -51,7 +53,7 @@ public class OutputHandler {
         plantNode.put("type", plant.getType());
         plantNode.put("name", plant.getName());
         plantNode.put("mass", plant.getMass());
-        envNode.set("plant", plantNode);
+        outputNode.set("plants", plantNode);
 
         // Animals
         ObjectNode animalNode = MAPPER.createObjectNode();
@@ -59,7 +61,7 @@ public class OutputHandler {
         animalNode.put("type", animal.getType());
         animalNode.put("name", animal.getName());
         animalNode.put("mass", animal.getMass());
-        envNode.set("animal", animalNode);
+        outputNode.set("animals", animalNode);
 
         // Water
         ObjectNode waterNode = MAPPER.createObjectNode();
@@ -67,7 +69,7 @@ public class OutputHandler {
         waterNode.put("type", water.getType());
         waterNode.put("name", water.getName());
         waterNode.put("mass", water.getMass());
-        envNode.set("water", waterNode);
+        outputNode.set("water", waterNode);
 
         // Air
         ObjectNode airNode = MAPPER.createObjectNode();
@@ -80,9 +82,38 @@ public class OutputHandler {
         airNode.put("oxygenLevel", air.getOxygenLevel());
         airNode.put("airQuality", air.getAirQuality());
         airNode.put(air.getSpecificPropertyName(), Double.parseDouble(air.getSpecificPropertyValue()));
-        envNode.set("air", airNode);
+        outputNode.set("air", airNode);
 
-        rootNode.set("output", envNode);
+        rootNode.set("output", outputNode);
+        rootNode.put("timestamp", timestamp);
+
+        output.add(rootNode);
+    }
+
+    public void printMapOutput(int timestamp, int[][] entityCount, double[][] airQuality, double[][] soilQuality) {
+        ObjectNode rootNode = MAPPER.createObjectNode();
+
+        rootNode.put("command", "printMap");
+
+        ArrayNode outputNode = MAPPER.createArrayNode();
+        for (int y = 0;  y < entityCount[0].length; y++) {
+            for (int x = 0;  x < entityCount.length; x++) {
+                ObjectNode currentNode = MAPPER.createObjectNode();
+
+                ArrayNode coordinatesNode = MAPPER.createArrayNode();
+                coordinatesNode.add(x);
+                coordinatesNode.add(y);
+                currentNode.set("section", coordinatesNode);
+
+                currentNode.put("totalNrOfObjects",  entityCount[x][y]);
+                currentNode.put("airQuality", Entity.interpretQuality(airQuality[x][y]));
+                currentNode.put("soilQuality", Entity.interpretQuality(soilQuality[x][y]));
+
+                outputNode.add(currentNode);
+            }
+        }
+        rootNode.set("output", outputNode);
+
         rootNode.put("timestamp", timestamp);
 
         output.add(rootNode);
