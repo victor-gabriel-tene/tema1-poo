@@ -9,7 +9,6 @@ import main.entities.Entity;
 @Setter
 public class TropicalAir extends Air {
     private double co2Level;
-    final int maxScore = 82;
 
     public TropicalAir(String name, double mass, double humidity, double temperature, double oxygenLevel,
                        double co2Level) {

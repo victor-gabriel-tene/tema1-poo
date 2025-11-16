@@ -3,7 +3,7 @@ package main.entities.animaltypes;
 import main.entities.Animal;
 
 public class Omnivores extends Animal {
-    final int probability = 60;
+    private final int probability = 60;
 
     public Omnivores(String name, double mass) {
         super(name, mass);
