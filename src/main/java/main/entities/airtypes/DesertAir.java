@@ -26,4 +26,9 @@ public class DesertAir extends Air {
         boolean isStorm = (stormValue != 0);
         super.setAirQuality(super.getAirQuality() - (isStorm ? 30 : 0));
     }
+
+    @Override
+    public String getSpecificProperty() {
+        return String.valueOf(dustParticles);
+    }
 }

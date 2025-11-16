@@ -25,4 +25,9 @@ public class TropicalAir extends Air {
     public void storm(double stormValue) {
         super.setAirQuality(super.getAirQuality() + stormValue * 0.3);
     }
+
+    @Override
+    public String getSpecificProperty() {
+        return String.valueOf(co2Level);
+    }
 }

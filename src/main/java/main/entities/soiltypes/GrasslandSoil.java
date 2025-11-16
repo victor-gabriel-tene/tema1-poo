@@ -20,4 +20,9 @@ public class GrasslandSoil extends Soil {
 
         super.setBlockProbability(((50 - rootDensity) + waterRetention * 0.5) / 75 * 100);
     }
+
+    @Override
+    public String getSpecificProperty() {
+        return String.valueOf(rootDensity);
+    }
 }

@@ -28,4 +28,6 @@ public abstract class Air extends Entity {
     }
 
     public abstract void storm(double stormValue);
+
+    public abstract String getSpecificProperty();
 }

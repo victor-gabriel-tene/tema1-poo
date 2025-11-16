@@ -26,4 +26,9 @@ public class MontainAir extends Air {
     public void storm(double stormValue) {
         super.setAirQuality(super.getAirQuality() - stormValue * 0.1);
     }
+
+    @Override
+    public String getSpecificProperty() {
+        return String.valueOf(altitude);
+    }
 }

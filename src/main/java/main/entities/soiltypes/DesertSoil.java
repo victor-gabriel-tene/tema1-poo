@@ -20,4 +20,9 @@ public class DesertSoil extends Soil {
 
         super.setBlockProbability((100 - waterRetention + salinity) / 100 * 100);
     }
+
+    @Override
+    public String getSpecificProperty() {
+        return String.valueOf(salinity);
+    }
 }

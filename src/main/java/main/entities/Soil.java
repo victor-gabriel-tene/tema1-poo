@@ -5,7 +5,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class Soil extends Entity {
+public abstract class Soil extends Entity {
     private double nitrogen;
     private double waterRetention;
     private double soilpH;
@@ -21,4 +21,6 @@ public class Soil extends Entity {
         this.soilpH = soilpH;
         this.organicMatter = organicMatter;
     }
+
+    public abstract String getSpecificProperty();
 }

@@ -20,4 +20,9 @@ public class SwampSoil extends Soil {
 
         super.setBlockProbability(waterLogging * 10);
     }
+
+    @Override
+    public String getSpecificProperty() {
+        return String.valueOf(waterLogging);
+    }
 }

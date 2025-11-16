@@ -20,4 +20,9 @@ public class TundraSoil extends Soil {
 
         super.setBlockProbability((50 - permafrostDepth) / 50 * 100);
     }
+
+    @Override
+    public String getSpecificProperty() {
+        return String.valueOf(permafrostDepth);
+    }
 }

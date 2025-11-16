@@ -5,7 +5,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class Plant extends Entity {
+public abstract class Plant extends Entity {
     private enum MaturityLevel {
         YOUNG_LEVEL,
         MATURE_LEVEL,

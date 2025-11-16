@@ -25,4 +25,9 @@ public class TemperateAir extends Air {
     public void storm(double stormValue) {
         super.setAirQuality(super.getAirQuality());
     }
+
+    @Override
+    public String getSpecificProperty() {
+        return String.valueOf(pollenLevel);
+    }
 }

@@ -27,4 +27,9 @@ public class PolarAir extends Air {
     public void storm(double stormValue) {
         super.setAirQuality(super.getAirQuality() - stormValue * 0.2);
     }
+
+    @Override
+    public String getSpecificProperty() {
+        return String.valueOf(iceCrystalConcentration);
+    }
 }

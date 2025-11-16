@@ -20,4 +20,9 @@ public class ForestSoil extends Soil {
 
         super.setBlockProbability((waterRetention * 0.6 + leafLitter * 0.4) / 80 * 100);
     }
+
+    @Override
+    public String getSpecificProperty() {
+        return String.valueOf(leafLitter);
+    }
 }
