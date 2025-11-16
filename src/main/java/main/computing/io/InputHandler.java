@@ -13,8 +13,8 @@ import java.util.ArrayList;
 
 @Getter
 public class InputHandler {
-    private ArrayList<SimulationInput> simulations;
-    private ArrayList<CommandInput> commands;
+    private final ArrayList<SimulationInput> simulations;
+    private final ArrayList<CommandInput> commands;
 
     public InputHandler(InputLoader inputLoader) {
         this.simulations = inputLoader.getSimulations();;
@@ -65,15 +65,15 @@ public class InputHandler {
 
             for (PairInput pairInput : soilInput.getSections()) {
                 Soil soil = switch (type) {
-                    case "DesertSoil" -> new DesertSoil(name, mass, nitrogen, waterRetention, soilpH, organicMatter,
+                    case "DesertSoil" -> new DesertSoil(type, name, mass, nitrogen, waterRetention, soilpH, organicMatter,
                             salinity);
-                    case "ForestSoil" -> new ForestSoil(name, mass, nitrogen, waterRetention, soilpH, organicMatter,
+                    case "ForestSoil" -> new ForestSoil(type, name, mass, nitrogen, waterRetention, soilpH, organicMatter,
                             leafLitter);
-                    case "GrasslandSoil" -> new GrasslandSoil(name, mass, nitrogen, waterRetention, soilpH,
+                    case "GrasslandSoil" -> new GrasslandSoil(type, name, mass, nitrogen, waterRetention, soilpH,
                             organicMatter, rootDensity);
-                    case "SwampSoil" -> new SwampSoil(name, mass, nitrogen, waterRetention, soilpH, organicMatter,
+                    case "SwampSoil" -> new SwampSoil(type, name, mass, nitrogen, waterRetention, soilpH, organicMatter,
                             waterLogging);
-                    case "TundraSoil" -> new TundraSoil(name, mass, nitrogen, waterRetention, soilpH, organicMatter,
+                    case "TundraSoil" -> new TundraSoil(type, name, mass, nitrogen, waterRetention, soilpH, organicMatter,
                             permafrostDepth);
                     default -> null;
                 };
@@ -97,15 +97,15 @@ public class InputHandler {
 
             for (PairInput pairInput : airInput.getSections()) {
                 Air air = switch (type) {
-                    case "DesertAir" -> new DesertAir(name, mass, humidity, temperature, oxygenLevel,
+                    case "DesertAir" -> new DesertAir(type, name, mass, humidity, temperature, oxygenLevel,
                             dustParticles);
-                    case "MountainAir" -> new MontainAir(name, mass, humidity, temperature, oxygenLevel,
+                    case "MountainAir" -> new MontainAir(type, name, mass, humidity, temperature, oxygenLevel,
                             altitude);
-                    case "PolarAir" -> new PolarAir(name, mass, humidity, temperature, oxygenLevel,
+                    case "PolarAir" -> new PolarAir(type, name, mass, humidity, temperature, oxygenLevel,
                             iceCrystalConcentration);
-                    case "TemperateAir" -> new TemperateAir(name, mass, humidity, temperature, oxygenLevel,
+                    case "TemperateAir" -> new TemperateAir(type, name, mass, humidity, temperature, oxygenLevel,
                             pollenLevel);
-                    case "TropicalAir" -> new TropicalAir(name, mass, humidity, temperature, oxygenLevel,
+                    case "TropicalAir" -> new TropicalAir(type, name, mass, humidity, temperature, oxygenLevel,
                             co2Level);
                     default -> null;
                 };
@@ -126,7 +126,7 @@ public class InputHandler {
             boolean isFrozen = waterInput.isFrozen();
 
             for (PairInput pairInput : waterInput.getSections()) {
-                Water water = new Water(name, mass, purity, salinity, turbidity, contaminantIndex, pH, isFrozen);
+                Water water = new Water(type, name, mass, purity, salinity, turbidity, contaminantIndex, pH, isFrozen);
                 map[pairInput.getX()][pairInput.getY()].setWater(water);
             }
         }
@@ -138,11 +138,11 @@ public class InputHandler {
 
             for (PairInput pairInput : plantInput.getSections()) {
                 Plant plant = switch (type) {
-                    case "FloweringPlants" -> new FloweringPlant(name, mass);
-                    case "Ferns" -> new Fern(name, mass);
-                    case "Algae" -> new Algae(name, mass);
-                    case "Mosses" -> new Moss(name, mass);
-                    case "GymnospermsPlants" -> new GymnospermsPlant(name, mass);
+                    case "FloweringPlants" -> new FloweringPlant(type, name, mass);
+                    case "Ferns" -> new Fern(type, name, mass);
+                    case "Algae" -> new Algae(type, name, mass);
+                    case "Mosses" -> new Moss(type, name, mass);
+                    case "GymnospermsPlants" -> new GymnospermsPlant(type, name, mass);
                     default -> null;
                 };
 
@@ -157,11 +157,11 @@ public class InputHandler {
 
             for (PairInput pairInput : animalInput.getSections()) {
                 Animal animal = switch (type) {
-                    case "Carnivores" -> new Carnivores(name, mass);
-                    case "Herbivores" -> new Herbivores(name, mass);
-                    case "Detritivores" -> new Detritivores(name, mass);
-                    case "Omnivores" -> new Omnivores(name, mass);
-                    case "Parasites" -> new Parasites(name, mass);
+                    case "Carnivores" -> new Carnivores(type, name, mass);
+                    case "Herbivores" -> new Herbivores(type, name, mass);
+                    case "Detritivores" -> new Detritivores(type, name, mass);
+                    case "Omnivores" -> new Omnivores(type, name, mass);
+                    case "Parasites" -> new Parasites(type, name, mass);
                     default -> null;
                 };
 

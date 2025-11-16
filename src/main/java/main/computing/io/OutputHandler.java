@@ -3,6 +3,7 @@ package main.computing.io;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import main.computing.map.Cell;
+import main.entities.*;
 
 import static main.Main.MAPPER;
 
@@ -14,13 +15,13 @@ public class OutputHandler {
     }
 
     public void simulationOutput(String command, String message, int timestamp) {
-        ObjectNode objectNode = MAPPER.createObjectNode();
+        ObjectNode rootNode = MAPPER.createObjectNode();
 
-        objectNode.put("command", command);
-        objectNode.put("message", message);
-        objectNode.put("timestamp", timestamp);
+        rootNode.put("command", command);
+        rootNode.put("message", message);
+        rootNode.put("timestamp", timestamp);
 
-        output.add(objectNode);
+        output.add(rootNode);
     }
 
     public void printEnvConditionsOutput(int timestamp, Cell cell) {
@@ -30,18 +31,60 @@ public class OutputHandler {
 
         ObjectNode envNode = MAPPER.createObjectNode();
 
+        // Soil
         ObjectNode soilNode = MAPPER.createObjectNode();
-        //soilNode.put("type", cell.getSoil());
-        soilNode.put("name", cell.getSoil().getName());
-        soilNode.put("mass", cell.getSoil().getMass());
-        soilNode.put("nitrogen", cell.getSoil().getNitrogen());
-        soilNode.put("waterRetention", cell.getSoil().getWaterRetention());
-        soilNode.put("soilpH", cell.getSoil().getSoilpH());
-        soilNode.put("organicMatter", cell.getSoil().getOrganicMatter());
-        soilNode.put("soilQuality", cell.getSoil().getSoilQuality());
-        //soilNode.put()
+        Soil soil = cell.getSoil();
+        soilNode.put("type", soil.getType());
+        soilNode.put("name", soil.getName());
+        soilNode.put("mass", soil.getMass());
+        soilNode.put("nitrogen", soil.getNitrogen());
+        soilNode.put("waterRetention", soil.getWaterRetention());
+        soilNode.put("soilpH", soil.getSoilpH());
+        soilNode.put("organicMatter", soil.getOrganicMatter());
+        soilNode.put("soilQuality", soil.getSoilQuality());
+        soilNode.put(soil.getSpecificPropertyName(), Double.parseDouble(soil.getSpecificPropertyValue()));
         envNode.set("soil", soilNode);
 
+        // Plants
+        ObjectNode plantNode = MAPPER.createObjectNode();
+        Plant plant = cell.getPlant();
+        plantNode.put("type", plant.getType());
+        plantNode.put("name", plant.getName());
+        plantNode.put("mass", plant.getMass());
+        envNode.set("plant", plantNode);
+
+        // Animals
+        ObjectNode animalNode = MAPPER.createObjectNode();
+        Animal animal = cell.getAnimal();
+        animalNode.put("type", animal.getType());
+        animalNode.put("name", animal.getName());
+        animalNode.put("mass", animal.getMass());
+        envNode.set("animal", animalNode);
+
+        // Water
+        ObjectNode waterNode = MAPPER.createObjectNode();
+        Water water = cell.getWater();
+        waterNode.put("type", water.getType());
+        waterNode.put("name", water.getName());
+        waterNode.put("mass", water.getMass());
+        envNode.set("water", waterNode);
+
+        // Air
+        ObjectNode airNode = MAPPER.createObjectNode();
+        Air air = cell.getAir();
+        airNode.put("type", air.getType());
+        airNode.put("name", air.getName());
+        airNode.put("mass", air.getMass());
+        airNode.put("humidity", air.getHumidity());
+        airNode.put("temperature", air.getTemperature());
+        airNode.put("oxygenLevel", air.getOxygenLevel());
+        airNode.put("airQuality", air.getAirQuality());
+        airNode.put(air.getSpecificPropertyName(), Double.parseDouble(air.getSpecificPropertyValue()));
+        envNode.set("air", airNode);
+
+        rootNode.set("output", envNode);
         rootNode.put("timestamp", timestamp);
+
+        output.add(rootNode);
     }
 }
