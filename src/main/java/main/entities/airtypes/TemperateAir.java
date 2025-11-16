@@ -10,9 +10,9 @@ import main.entities.Entity;
 public class TemperateAir extends Air {
     private double pollenLevel;
 
-    public TemperateAir(String name, double mass, double humidity, double temperature, double oxygenLevel,
+    public TemperateAir(String type, String name, double mass, double humidity, double temperature, double oxygenLevel,
                         double pollenLevel) {
-        super(name, mass, humidity, temperature, oxygenLevel);
+        super(type, name, mass, humidity, temperature, oxygenLevel);
         this.pollenLevel = pollenLevel;
 
         super.setAirQuality((oxygenLevel * 2) + (humidity * 0.7) - (pollenLevel * 0.1));
@@ -27,7 +27,12 @@ public class TemperateAir extends Air {
     }
 
     @Override
-    public String getSpecificProperty() {
+    public String getSpecificPropertyName() {
+        return "pollenLevel";
+    }
+
+    @Override
+    public String getSpecificPropertyValue() {
         return String.valueOf(pollenLevel);
     }
 }

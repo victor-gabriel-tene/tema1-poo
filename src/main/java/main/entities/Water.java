@@ -17,9 +17,9 @@ public class Water extends Entity {
 
     private double waterQuality;
 
-    public Water(String name, double mass, double salinity, double pH, double purity, double turbidity,
-                 double contaminantIndex, boolean isFrozen) {
-        super(name, mass);
+    public Water(String type, String name, double mass, double salinity, double pH, double purity,
+                 double turbidity, double contaminantIndex, boolean isFrozen) {
+        super(type, name, mass);
         this.salinity = salinity;
         this.pH = pH;
         this.purity = purity;

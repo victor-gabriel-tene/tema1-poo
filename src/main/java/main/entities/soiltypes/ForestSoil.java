@@ -10,9 +10,9 @@ import main.entities.Soil;
 public class ForestSoil extends Soil {
     private double leafLitter;
 
-    public ForestSoil(String name, double mass, double nitrogen, double waterRetention, double soilpH,
+    public ForestSoil(String type, String name, double mass, double nitrogen, double waterRetention, double soilpH,
                       double organicMatter, double leafLitter) {
-        super(name, mass, nitrogen, waterRetention, soilpH, organicMatter);
+        super(type, name, mass, nitrogen, waterRetention, soilpH, organicMatter);
         this.leafLitter = leafLitter;
 
         super.setSoilQuality((nitrogen * 1.2) + (organicMatter * 2) + (waterRetention * 1.5) + (leafLitter * 0.3));
@@ -22,7 +22,12 @@ public class ForestSoil extends Soil {
     }
 
     @Override
-    public String getSpecificProperty() {
+    public String getSpecificPropertyName() {
+        return "leafLitter";
+    }
+
+    @Override
+    public String getSpecificPropertyValue() {
         return String.valueOf(leafLitter);
     }
 }

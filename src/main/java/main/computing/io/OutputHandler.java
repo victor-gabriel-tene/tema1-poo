@@ -2,6 +2,7 @@ package main.computing.io;
 
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import main.computing.map.Cell;
 
 import static main.Main.MAPPER;
 
@@ -11,8 +12,6 @@ public class OutputHandler {
     public OutputHandler(ArrayNode output) {
         this.output = output;
     }
-
-    public void createObjectNode();
 
     public void simulationOutput(String command, String message, int timestamp) {
         ObjectNode objectNode = MAPPER.createObjectNode();
@@ -24,7 +23,25 @@ public class OutputHandler {
         output.add(objectNode);
     }
 
-    public void printEnvConditionsOutput(String command, String message, int timestamp) {
-        ObjectNode objectNode = MAPPER.createObjectNode();
+    public void printEnvConditionsOutput(int timestamp, Cell cell) {
+        ObjectNode rootNode = MAPPER.createObjectNode();
+
+        rootNode.put("command", "printEnvConditions");
+
+        ObjectNode envNode = MAPPER.createObjectNode();
+
+        ObjectNode soilNode = MAPPER.createObjectNode();
+        //soilNode.put("type", cell.getSoil());
+        soilNode.put("name", cell.getSoil().getName());
+        soilNode.put("mass", cell.getSoil().getMass());
+        soilNode.put("nitrogen", cell.getSoil().getNitrogen());
+        soilNode.put("waterRetention", cell.getSoil().getWaterRetention());
+        soilNode.put("soilpH", cell.getSoil().getSoilpH());
+        soilNode.put("organicMatter", cell.getSoil().getOrganicMatter());
+        soilNode.put("soilQuality", cell.getSoil().getSoilQuality());
+        //soilNode.put()
+        envNode.set("soil", soilNode);
+
+        rootNode.put("timestamp", timestamp);
     }
 }

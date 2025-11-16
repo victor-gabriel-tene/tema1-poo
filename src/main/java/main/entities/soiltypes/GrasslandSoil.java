@@ -10,9 +10,9 @@ import main.entities.Soil;
 public class GrasslandSoil extends Soil {
     private double rootDensity;
 
-    public GrasslandSoil(String name, double mass, double nitrogen, double waterRetention, double soilpH,
+    public GrasslandSoil(String type, String name, double mass, double nitrogen, double waterRetention, double soilpH,
                       double organicMatter, double rootDensity) {
-        super(name, mass, nitrogen, waterRetention, soilpH, organicMatter);
+        super(type, name, mass, nitrogen, waterRetention, soilpH, organicMatter);
         this.rootDensity = rootDensity;
 
         super.setSoilQuality((nitrogen * 1.3) + (organicMatter * 1.5) + (rootDensity * 0.8));
@@ -22,7 +22,12 @@ public class GrasslandSoil extends Soil {
     }
 
     @Override
-    public String getSpecificProperty() {
+    public String getSpecificPropertyName() {
+        return "rootDensity";
+    }
+
+    @Override
+    public String getSpecificPropertyValue() {
         return String.valueOf(rootDensity);
     }
 }

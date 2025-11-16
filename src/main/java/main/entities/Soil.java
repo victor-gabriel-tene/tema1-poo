@@ -13,14 +13,15 @@ public abstract class Soil extends Entity {
     private double soilQuality;
     private double blockProbability;
 
-    public Soil(String name, double mass, double nitrogen, double waterRetention, double soilpH,
+    public Soil(String type, String name, double mass, double nitrogen, double waterRetention, double soilpH,
                 double organicMatter) {
-        super(name, mass);
+        super(type, name, mass);
         this.nitrogen = nitrogen;
         this.waterRetention = waterRetention;
         this.soilpH = soilpH;
         this.organicMatter = organicMatter;
     }
 
-    public abstract String getSpecificProperty();
+    public abstract String getSpecificPropertyName();
+    public abstract String getSpecificPropertyValue();
 }

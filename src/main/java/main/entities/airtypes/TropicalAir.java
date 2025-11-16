@@ -10,9 +10,9 @@ import main.entities.Entity;
 public class TropicalAir extends Air {
     private double co2Level;
 
-    public TropicalAir(String name, double mass, double humidity, double temperature, double oxygenLevel,
+    public TropicalAir(String type, String name, double mass, double humidity, double temperature, double oxygenLevel,
                        double co2Level) {
-        super(name, mass, humidity, temperature, oxygenLevel);
+        super(type, name, mass, humidity, temperature, oxygenLevel);
         this.co2Level = co2Level;
 
         super.setAirQuality((oxygenLevel * 2) + (humidity * 0.5) - (co2Level * 0.01));
@@ -27,7 +27,12 @@ public class TropicalAir extends Air {
     }
 
     @Override
-    public String getSpecificProperty() {
+    public String getSpecificPropertyName() {
+        return "co2Level";
+    }
+
+    @Override
+    public String getSpecificPropertyValue() {
         return String.valueOf(co2Level);
     }
 }

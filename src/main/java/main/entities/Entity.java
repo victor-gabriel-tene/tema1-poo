@@ -6,10 +6,12 @@ import lombok.Setter;
 @Getter
 @Setter
 public abstract class Entity {
+    private String type;
     private String name;
     private double mass;
 
-    public Entity(String name, double mass) {
+    public Entity(String type, String name, double mass) {
+        this.type = type;
         this.name = name;
         this.mass = mass;
     }

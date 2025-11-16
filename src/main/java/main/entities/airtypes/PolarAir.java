@@ -12,9 +12,9 @@ import static java.lang.Math.abs;
 public class PolarAir extends Air {
     private double iceCrystalConcentration;
 
-    public PolarAir(String name, double mass, double humidity, double temperature, double oxygenLevel,
+    public PolarAir(String type, String name, double mass, double humidity, double temperature, double oxygenLevel,
                     double iceCrystalConcentration) {
-        super(name, mass, humidity, temperature, oxygenLevel);
+        super(type, name, mass, humidity, temperature, oxygenLevel);
         this.iceCrystalConcentration = iceCrystalConcentration;
 
         super.setAirQuality((oxygenLevel * 2) + (100 - abs(temperature)) - (iceCrystalConcentration * 0.05));
@@ -29,7 +29,12 @@ public class PolarAir extends Air {
     }
 
     @Override
-    public String getSpecificProperty() {
+    public String getSpecificPropertyName() {
+        return "iceCrystalConcentration";
+    }
+
+    @Override
+    public String getSpecificPropertyValue() {
         return String.valueOf(iceCrystalConcentration);
     }
 }

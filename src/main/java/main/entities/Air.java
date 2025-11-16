@@ -13,8 +13,8 @@ public abstract class Air extends Entity {
     private double toxicityAQ;
     private double maxScore;
 
-    public Air(String name, double mass, double humidity, double temperature, double oxygenLevel) {
-        super(name, mass);
+    public Air(String type, String name, double mass, double humidity, double temperature, double oxygenLevel) {
+        super(type, name, mass);
 
         this.humidity = humidity;
         this.temperature = temperature;
@@ -29,5 +29,6 @@ public abstract class Air extends Entity {
 
     public abstract void storm(double stormValue);
 
-    public abstract String getSpecificProperty();
+    public abstract String getSpecificPropertyName();
+    public abstract String getSpecificPropertyValue();
 }

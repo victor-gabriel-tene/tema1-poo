@@ -10,9 +10,9 @@ import main.entities.Entity;
 public class MontainAir extends Air {
     private double altitude;
 
-    public MontainAir(String name, double mass, double humidity, double temperature, double oxygenLevel,
+    public MontainAir(String type, String name, double mass, double humidity, double temperature, double oxygenLevel,
                       double altitude) {
-        super(name, mass, humidity, temperature, oxygenLevel);
+        super(type, name, mass, humidity, temperature, oxygenLevel);
         this.altitude = altitude;
 
         double oxygenFactor = oxygenLevel - (altitude / 1000 * 0.5);
@@ -28,7 +28,12 @@ public class MontainAir extends Air {
     }
 
     @Override
-    public String getSpecificProperty() {
+    public String getSpecificPropertyName() {
+        return "altitude";
+    }
+
+    @Override
+    public String getSpecificPropertyValue() {
         return String.valueOf(altitude);
     }
 }

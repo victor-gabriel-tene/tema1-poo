@@ -6,7 +6,6 @@ import main.computing.commands.Debug;
 import main.computing.commands.Simulation;
 import main.computing.io.InputHandler;
 import main.computing.io.OutputHandler;
-import main.computing.map.Cell;
 import main.entities.*;
 import main.entities.airtypes.*;
 import main.entities.animaltypes.*;
@@ -46,7 +45,7 @@ public class Handler {
                             simulation.startSimulation(timestamp);
                             break;
                         case "printEnvConditions":
-                            debug.printEnvConditions(simulation.getMap(), 0, 0);
+                            debug.printEnvConditions(timestamp, simulation.getMap(), 0, 0);
                             break;
                         case "endSimulation":
                             simulation.endSimulation(timestamp);

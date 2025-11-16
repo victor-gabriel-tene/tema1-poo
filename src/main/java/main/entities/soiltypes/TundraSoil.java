@@ -10,9 +10,9 @@ import main.entities.Soil;
 public class TundraSoil extends Soil {
     private double permafrostDepth;
 
-    public TundraSoil(String name, double mass, double nitrogen, double waterRetention, double soilpH,
+    public TundraSoil(String type, String name, double mass, double nitrogen, double waterRetention, double soilpH,
                          double organicMatter, double permafrostDepth) {
-        super(name, mass, nitrogen, waterRetention, soilpH, organicMatter);
+        super(type, name, mass, nitrogen, waterRetention, soilpH, organicMatter);
         this.permafrostDepth = permafrostDepth;
 
         super.setSoilQuality((nitrogen * 0.7) + (organicMatter * 0.5) - (permafrostDepth * 1.5));
@@ -22,7 +22,12 @@ public class TundraSoil extends Soil {
     }
 
     @Override
-    public String getSpecificProperty() {
+    public String getSpecificPropertyName() {
+        return "permafrostDepth";
+    }
+
+    @Override
+    public String getSpecificPropertyValue() {
         return String.valueOf(permafrostDepth);
     }
 }

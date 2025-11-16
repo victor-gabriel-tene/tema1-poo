@@ -2,7 +2,7 @@ package main.computing.commands;
 
 import main.computing.io.OutputHandler;
 import main.computing.map.Cell;
-import main.entities.Soil;
+import main.entities.*;
 
 public class Debug {
     private final OutputHandler outputHandler;
@@ -11,8 +11,7 @@ public class Debug {
         this.outputHandler = outputHandler;
     }
 
-    public void printEnvConditions(Cell[][] map, int x, int y) {
-        Cell cell = map[x][y];
-        Soil soil = cell.getSoil();
+    public void printEnvConditions(int timestamp, Cell[][] map, int x, int y) {
+        outputHandler.printEnvConditionsOutput(timestamp, map[x][y]);
     }
 }
