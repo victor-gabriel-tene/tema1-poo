@@ -19,8 +19,10 @@ public abstract class Air extends Entity {
         this.humidity = humidity;
         this.temperature = temperature;
         this.oxygenLevel = oxygenLevel;
+    }
 
-        this.toxicityAQ = Entity.roundScore(100 * (1 - this.airQuality / this.maxScore));
+    public double computeToxicity() {
+        return 100 * (1 - this.airQuality / this.maxScore);
     }
 
     public boolean isToxic() {

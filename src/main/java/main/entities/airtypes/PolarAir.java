@@ -21,6 +21,8 @@ public class PolarAir extends Air {
         super.setAirQuality(Entity.roundScore(Entity.normalizeScore(super.getAirQuality())));
 
         super.setMaxScore(142);
+
+        super.setToxicityAQ(Entity.roundScore(Entity.normalizeScore(super.computeToxicity())));
     }
 
     @Override

@@ -19,6 +19,8 @@ public class TropicalAir extends Air {
         super.setAirQuality(Entity.roundScore(Entity.normalizeScore(super.getAirQuality())));
 
         super.setMaxScore(82);
+
+        super.setToxicityAQ(Entity.roundScore(Entity.normalizeScore(super.computeToxicity())));
     }
 
     @Override

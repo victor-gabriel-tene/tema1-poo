@@ -19,6 +19,8 @@ public class DesertAir extends Air {
         super.setAirQuality(Entity.roundScore(Entity.normalizeScore(super.getAirQuality())));
 
         super.setMaxScore(65);
+
+        super.setToxicityAQ(Entity.roundScore(Entity.normalizeScore(super.computeToxicity())));
     }
 
     @Override

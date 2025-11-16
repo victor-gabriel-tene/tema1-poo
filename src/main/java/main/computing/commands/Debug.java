@@ -5,13 +5,15 @@ import main.computing.map.Cell;
 import main.entities.*;
 
 public class Debug {
-    private final OutputHandler outputHandler;
+    private Simulation simulation;
+    private OutputHandler outputHandler;
 
-    public Debug(OutputHandler outputHandler) {
-        this.outputHandler = outputHandler;
+    public Debug(Simulation simulation) {
+        this.simulation = simulation;
+        this.outputHandler = simulation.getOutputHandler();
     }
 
-    public void printEnvConditions(int timestamp, Simulation simulation, int x, int y) {
+    public void printEnvConditions(int timestamp, int x, int y) {
         if (!simulation.hasStarted()) {
             outputHandler.simulationOutput("printEnvConditions",
                     "ERROR: Simulation not started. Cannot perform action",
@@ -23,7 +25,7 @@ public class Debug {
         outputHandler.printEnvConditionsOutput(timestamp, map[x][y]);
     }
 
-    public void printMap(int timestamp, Simulation simulation) {
+    public void printMap(int timestamp) {
         if (!simulation.hasStarted()) {
             outputHandler.simulationOutput("printMap",
                     "ERROR: Simulation not started. Cannot perform action",

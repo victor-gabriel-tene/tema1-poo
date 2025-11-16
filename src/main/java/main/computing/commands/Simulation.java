@@ -1,11 +1,13 @@
 package main.computing.commands;
 
 import lombok.Getter;
+import lombok.Setter;
 import main.computing.io.InputHandler;
 import main.computing.io.OutputHandler;
 import main.computing.map.Cell;
 
 @Getter
+@Setter
 public class Simulation {
     private int simulationId = 0;
     private boolean started = false;

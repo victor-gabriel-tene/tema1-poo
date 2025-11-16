@@ -7,6 +7,6 @@ public class Parasites extends Animal {
 
     public Parasites(String type, String name, double mass) {
         super(type, name, mass);
-        super.setAttackPossibility((100 - probability) / 10.0);
+        super.setAttackProbability((100 - probability) / 10.0);
     }
 }

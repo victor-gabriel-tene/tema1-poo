@@ -7,7 +7,7 @@ public class Herbivores extends Animal {
 
     public Herbivores(String type, String name, double mass) {
         super(type, name, mass);
-        super.setAttackPossibility((100 - probability) / 10.0);
+        super.setAttackProbability(Animal.computeAttackProbability(probability));
     }
 }
 

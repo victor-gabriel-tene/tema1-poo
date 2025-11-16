@@ -32,8 +32,8 @@ public class Handler {
         int commandId = 0;
 
         Simulation simulation = new Simulation(inputHandler, outputHandler);
-        Debug debug = new Debug(outputHandler);
-        TerraBot terraBot = new TerraBot();
+        Debug debug = new Debug(simulation);
+        TerraBot terraBot = new TerraBot(simulation);
 
         ArrayList<CommandInput> commands = inputHandler.getCommands();
 
@@ -47,10 +47,13 @@ public class Handler {
                             simulation.startSimulation(timestamp);
                             break;
                         case "printEnvConditions":
-                            debug.printEnvConditions(timestamp, simulation, terraBot.getX(), terraBot.getY());
+                            debug.printEnvConditions(timestamp, terraBot.getX(), terraBot.getY());
                             break;
                         case "printMap":
-                            debug.printMap(timestamp, simulation);
+                            debug.printMap(timestamp);
+                            break;
+                        case "moveRobot":
+                            terraBot.moveRobot(timestamp);
                             break;
                         case "endSimulation":
                             simulation.endSimulation(timestamp);

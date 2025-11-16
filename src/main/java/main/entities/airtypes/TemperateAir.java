@@ -19,6 +19,8 @@ public class TemperateAir extends Air {
         super.setAirQuality(Entity.roundScore(Entity.normalizeScore(super.getAirQuality())));
 
         super.setMaxScore(84);
+
+        super.setToxicityAQ(Entity.roundScore(Entity.normalizeScore(super.computeToxicity())));
     }
 
     @Override
