@@ -54,6 +54,7 @@ public class Simulation {
             outputHandler.simulationOutput("endSimulation",
                     "ERROR: Simulation not started. Cannot perform action",
                     timestamp);
+            return;
         }
 
         territoryX = 0;

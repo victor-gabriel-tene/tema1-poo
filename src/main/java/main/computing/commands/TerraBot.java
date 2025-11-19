@@ -10,8 +10,8 @@ import main.entities.Soil;
 
 @Getter
 public class TerraBot {
-    private static final int[] directionX = { -1, 0, 1, 0};
-    private static final int[] directionY = { 0, 1, 0, -1};
+    private static final int[] directionX = { 0, 1, 0, -1 };
+    private static final int[] directionY = { 1, 0, -1, 0 };
 
     private Simulation simulation;
     private OutputHandler outputHandler;
@@ -26,7 +26,7 @@ public class TerraBot {
     }
 
     private static boolean isInsideMap(int x, int y, int size1, int size2) {
-        return x >= 0 && y > 0 && x < size1 && y < size2;
+        return x >= 0 && y >= 0 && x < size1 && y < size2;
     }
 
     public void moveRobot(int timestamp) {

@@ -1,25 +1,21 @@
 package main.computing;
 
 import com.fasterxml.jackson.databind.node.ArrayNode;
-import fileio.*;
+import fileio.InputLoader;
+import fileio.CommandInput;
 import main.computing.commands.Debug;
 import main.computing.commands.Simulation;
 import main.computing.commands.TerraBot;
 import main.computing.io.InputHandler;
 import main.computing.io.OutputHandler;
-import main.entities.*;
-import main.entities.airtypes.*;
-import main.entities.animaltypes.*;
-import main.entities.planttypes.*;
-import main.entities.soiltypes.*;
 
 import java.util.ArrayList;
 
-public class Handler {
-    private InputLoader inputLoader;
-    private ArrayNode output;
+public final class Handler {
+    private final InputLoader inputLoader;
+    private final ArrayNode output;
 
-    public Handler(InputLoader inputLoader, ArrayNode output) {
+    public Handler(final InputLoader inputLoader, final ArrayNode output) {
         this.inputLoader = inputLoader;
         this.output = output;
     }

@@ -5,8 +5,6 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import main.computing.map.Cell;
 import main.entities.*;
 
-import java.util.ArrayList;
-
 import static main.Main.MAPPER;
 
 public class OutputHandler {
@@ -34,55 +32,65 @@ public class OutputHandler {
         ObjectNode outputNode = MAPPER.createObjectNode();
 
         // Soil
-        ObjectNode soilNode = MAPPER.createObjectNode();
         Soil soil = cell.getSoil();
-        soilNode.put("type", soil.getType());
-        soilNode.put("name", soil.getName());
-        soilNode.put("mass", soil.getMass());
-        soilNode.put("nitrogen", soil.getNitrogen());
-        soilNode.put("waterRetention", soil.getWaterRetention());
-        soilNode.put("soilpH", soil.getSoilpH());
-        soilNode.put("organicMatter", soil.getOrganicMatter());
-        soilNode.put("soilQuality", soil.getSoilQuality());
-        soilNode.put(soil.getSpecificPropertyName(), Double.parseDouble(soil.getSpecificPropertyValue()));
-        outputNode.set("soil", soilNode);
+        if (soil != null) {
+            ObjectNode soilNode = MAPPER.createObjectNode();
+            soilNode.put("type", soil.getType());
+            soilNode.put("name", soil.getName());
+            soilNode.put("mass", soil.getMass());
+            soilNode.put("nitrogen", soil.getNitrogen());
+            soilNode.put("waterRetention", soil.getWaterRetention());
+            soilNode.put("soilpH", soil.getSoilpH());
+            soilNode.put("organicMatter", soil.getOrganicMatter());
+            soilNode.put("soilQuality", soil.getSoilQuality());
+            soilNode.put(soil.getSpecificPropertyName(), Double.parseDouble(soil.getSpecificPropertyValue()));
+            outputNode.set("soil", soilNode);
+        }
 
         // Plants
-        ObjectNode plantNode = MAPPER.createObjectNode();
         Plant plant = cell.getPlant();
-        plantNode.put("type", plant.getType());
-        plantNode.put("name", plant.getName());
-        plantNode.put("mass", plant.getMass());
-        outputNode.set("plants", plantNode);
+        if (plant != null) {
+            ObjectNode plantNode = MAPPER.createObjectNode();
+            plantNode.put("type", plant.getType());
+            plantNode.put("name", plant.getName());
+            plantNode.put("mass", plant.getMass());
+            outputNode.set("plants", plantNode);
+        }
 
         // Animals
-        ObjectNode animalNode = MAPPER.createObjectNode();
         Animal animal = cell.getAnimal();
-        animalNode.put("type", animal.getType());
-        animalNode.put("name", animal.getName());
-        animalNode.put("mass", animal.getMass());
-        outputNode.set("animals", animalNode);
+        if (animal != null) {
+            ObjectNode animalNode = MAPPER.createObjectNode();
+            animalNode.put("type", animal.getType());
+            animalNode.put("name", animal.getName());
+            animalNode.put("mass", animal.getMass());
+            outputNode.set("animals", animalNode);
+        }
 
         // Water
-        ObjectNode waterNode = MAPPER.createObjectNode();
         Water water = cell.getWater();
-        waterNode.put("type", water.getType());
-        waterNode.put("name", water.getName());
-        waterNode.put("mass", water.getMass());
-        outputNode.set("water", waterNode);
+        if (water != null) {
+            ObjectNode waterNode = MAPPER.createObjectNode();
+            waterNode.put("type", water.getType());
+            waterNode.put("name", water.getName());
+            waterNode.put("mass", water.getMass());
+            outputNode.set("water", waterNode);
+        }
 
         // Air
-        ObjectNode airNode = MAPPER.createObjectNode();
         Air air = cell.getAir();
-        airNode.put("type", air.getType());
-        airNode.put("name", air.getName());
-        airNode.put("mass", air.getMass());
-        airNode.put("humidity", air.getHumidity());
-        airNode.put("temperature", air.getTemperature());
-        airNode.put("oxygenLevel", air.getOxygenLevel());
-        airNode.put("airQuality", air.getAirQuality());
-        airNode.put(air.getSpecificPropertyName(), Double.parseDouble(air.getSpecificPropertyValue()));
-        outputNode.set("air", airNode);
+        if (air != null) {
+            ObjectNode airNode = MAPPER.createObjectNode();
+            airNode.put("type", air.getType());
+            airNode.put("name", air.getName());
+            airNode.put("mass", air.getMass());
+            airNode.put("humidity", air.getHumidity());
+            airNode.put("temperature", air.getTemperature());
+            airNode.put("oxygenLevel", air.getOxygenLevel());
+            airNode.put("airQuality", air.getAirQuality());
+            airNode.put(air.getSpecificPropertyName(), Double.parseDouble(air.getSpecificPropertyValue()));
+            outputNode.set("air", airNode);
+        }
 
         rootNode.set("output", outputNode);
         rootNode.put("timestamp", timestamp);
