@@ -61,4 +61,17 @@ public class Debug {
 
         outputHandler.printMapOutput(timestamp, entityCount, airQuality, soilQuality);
     }
+
+    public void getEnergyStatus(int timestamp) {
+        if (!simulation.hasStarted()) {
+            outputHandler.simulationOutput("getEnergyStatus",
+                    "ERROR: Simulation not started. Cannot perform action",
+                    timestamp);
+            return;
+        }
+
+        int energyPoints = simulation.getEnergyPoints();
+        String output = String.format("TerraBot has %d energy points left.", energyPoints);
+        outputHandler.simulationOutput("getEnergyStatus", output, timestamp);
+    }
 }
