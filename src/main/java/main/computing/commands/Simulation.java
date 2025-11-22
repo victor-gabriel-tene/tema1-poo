@@ -19,6 +19,7 @@ public class Simulation {
     private int territoryX;
     private int territoryY;
     private int energyPoints;
+    private int chargingTimestamp = 0;
 
     public Simulation(InputHandler inputHandler, OutputHandler outputHandler) {
         this.inputHandler = inputHandler;

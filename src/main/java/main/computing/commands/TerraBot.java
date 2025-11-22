@@ -13,12 +13,11 @@ public class TerraBot {
     private static final int[] directionX = { 0, 1, 0, -1 };
     private static final int[] directionY = { 1, 0, -1, 0 };
 
-    private Simulation simulation;
-    private OutputHandler outputHandler;
+    private final Simulation simulation;
+    private final OutputHandler outputHandler;
 
     private int x = 0;
     private int y = 0;
-    private int battery;
 
     public TerraBot(Simulation simulation) {
         this.simulation = simulation;
@@ -36,8 +35,14 @@ public class TerraBot {
                     timestamp);
             return;
         }
+        if (timestamp < simulation.getChargingTimestamp()) {
+            outputHandler.simulationOutput("moveRobot",
+                    "ERROR: Robot still charging. Cannot perform action",
+                    timestamp);
+            return;
+        }
 
-        this.battery = simulation.getEnergyPoints();
+        int battery = simulation.getEnergyPoints();
 
         int territoryX = simulation.getTerritoryX();
         int territoryY = simulation.getTerritoryY();
@@ -98,11 +103,34 @@ public class TerraBot {
             return;
         }
 
-        simulation.setEnergyPoints(this.battery - bestScore);
+        simulation.setEnergyPoints(battery - bestScore);
         this.x = bestX;
         this.y = bestY;
 
         String output = String.format("The robot has successfully moved to position (%d, %d).", this.x, this.y);
         outputHandler.simulationOutput("moveRobot", output, timestamp);
+    }
+
+    public void rechargeBattery(int timestamp, int timeToCharge) {
+        if (!simulation.hasStarted()) {
+            outputHandler.simulationOutput("rechargeBattery",
+                    "ERROR: Simulation not started. Cannot perform action",
+                    timestamp);
+            return;
+        }
+        if (timestamp < simulation.getChargingTimestamp()) {
+            outputHandler.simulationOutput("rechargeBattery",
+                    "ERROR: Robot still charging. Cannot perform action",
+                    timestamp);
+            return;
+        }
+
+        int battery = simulation.getEnergyPoints();
+        simulation.setEnergyPoints(battery + timeToCharge);
+        simulation.setChargingTimestamp(timestamp + timeToCharge);
+
+        outputHandler.simulationOutput("rechargeBattery",
+                "Robot battery is charging.",
+                timestamp);
     }
 }

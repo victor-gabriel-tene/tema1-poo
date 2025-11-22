@@ -20,6 +20,12 @@ public class Debug {
                     timestamp);
             return;
         }
+        if (timestamp < simulation.getChargingTimestamp()) {
+            outputHandler.simulationOutput("printEnvConditions",
+                    "ERROR: Robot still charging. Cannot perform action",
+                    timestamp);
+            return;
+        }
 
         Cell[][] map = simulation.getMap();
         outputHandler.printEnvConditionsOutput(timestamp, map[x][y]);
@@ -29,6 +35,12 @@ public class Debug {
         if (!simulation.hasStarted()) {
             outputHandler.simulationOutput("printMap",
                     "ERROR: Simulation not started. Cannot perform action",
+                    timestamp);
+            return;
+        }
+        if (timestamp < simulation.getChargingTimestamp()) {
+            outputHandler.simulationOutput("printMap",
+                    "ERROR: Robot still charging. Cannot perform action",
                     timestamp);
             return;
         }
@@ -66,6 +78,12 @@ public class Debug {
         if (!simulation.hasStarted()) {
             outputHandler.simulationOutput("getEnergyStatus",
                     "ERROR: Simulation not started. Cannot perform action",
+                    timestamp);
+            return;
+        }
+        if (timestamp < simulation.getChargingTimestamp()) {
+            outputHandler.simulationOutput("getEnergyStatus",
+                    "ERROR: Robot still charging. Cannot perform action",
                     timestamp);
             return;
         }

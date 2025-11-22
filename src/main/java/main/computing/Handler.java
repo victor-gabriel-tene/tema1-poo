@@ -33,36 +33,38 @@ public final class Handler {
 
         ArrayList<CommandInput> commands = inputHandler.getCommands();
 
-        while (timestamp <= commands.getLast().getTimestamp()) {
-            if (commandId < commands.size()) {
-                CommandInput commandInput = commands.get(commandId);
+        while (commandId < commands.size()) {
+            CommandInput commandInput = commands.get(commandId);
+            timestamp = commandInput.getTimestamp();
 
-                if (timestamp == commandInput.getTimestamp()) {
-                    switch (commandInput.getCommand()) {
-                        case "startSimulation":
-                            simulation.startSimulation(timestamp);
-                            break;
-                        case "printEnvConditions":
-                            debug.printEnvConditions(timestamp, terraBot.getX(), terraBot.getY());
-                            break;
-                        case "printMap":
-                            debug.printMap(timestamp);
-                            break;
-                        case "moveRobot":
-                            terraBot.moveRobot(timestamp);
-                            break;
-                        case "endSimulation":
-                            simulation.endSimulation(timestamp);
-                            break;
-                        default:
-                            break;
-                    }
-
-                    commandId++;
-                }
+            switch (commandInput.getCommand()) {
+                case "startSimulation":
+                    simulation.startSimulation(timestamp);
+                    break;
+                case "printEnvConditions":
+                    debug.printEnvConditions(timestamp, terraBot.getX(), terraBot.getY());
+                    break;
+                case "printMap":
+                    debug.printMap(timestamp);
+                    break;
+                case "moveRobot":
+                    terraBot.moveRobot(timestamp);
+                    break;
+                case "rechargeBattery":
+                    int timeToCharge = commandInput.getTimeToCharge();
+                    terraBot.rechargeBattery(timestamp, timeToCharge);
+                    break;
+                case "getEnergyStatus":
+                    debug.getEnergyStatus(timestamp);
+                    break;
+                case "endSimulation":
+                    simulation.endSimulation(timestamp);
+                    break;
+                default:
+                    break;
             }
 
-            timestamp++;
+            commandId++;
         }
     }
 }
