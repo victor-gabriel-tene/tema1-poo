@@ -12,22 +12,23 @@ import static java.lang.Math.abs;
 public class PolarAir extends Air {
     private double iceCrystalConcentration;
 
-    public PolarAir(String type, String name, double mass, double humidity, double temperature, double oxygenLevel,
-                    double iceCrystalConcentration) {
+    public PolarAir(String type, String name, double mass, double humidity, double temperature,
+                    double oxygenLevel, double iceCrystalConcentration) {
         super(type, name, mass, humidity, temperature, oxygenLevel);
         this.iceCrystalConcentration = iceCrystalConcentration;
 
-        super.setAirQuality((oxygenLevel * 2) + (100 - abs(temperature)) - (iceCrystalConcentration * 0.05));
-        super.setAirQuality(Entity.roundScore(Entity.normalizeScore(super.getAirQuality())));
-
+        super.setAirQuality(computeAirQuality());
         super.setMaxScore(142);
-
-        super.setToxicityAQ(Entity.roundScore(Entity.normalizeScore(super.computeToxicity())));
+        super.setToxicityAQ(super.computeToxicity());
     }
 
     @Override
-    public void storm(double stormValue) {
-        super.setAirQuality(super.getAirQuality() - stormValue * 0.2);
+    public double computeAirQuality() {
+        double score = (super.getOxygenLevel() * 2) +
+                (100 - abs(super.getTemperature())) -
+                (iceCrystalConcentration * 0.05);
+
+        return Entity.roundScore(Entity.normalizeScore(score));
     }
 
     @Override

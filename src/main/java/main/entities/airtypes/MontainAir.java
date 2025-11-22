@@ -15,18 +15,16 @@ public class MontainAir extends Air {
         super(type, name, mass, humidity, temperature, oxygenLevel);
         this.altitude = altitude;
 
-        double oxygenFactor = oxygenLevel - (altitude / 1000 * 0.5);
-        super.setAirQuality((oxygenFactor * 2) + (humidity * 0.6));
-        super.setAirQuality(Entity.roundScore(Entity.normalizeScore(super.getAirQuality())));
-
+        super.setAirQuality(computeAirQuality());
         super.setMaxScore(78);
-
-        super.setToxicityAQ(Entity.roundScore(Entity.normalizeScore(super.computeToxicity())));
+        super.setToxicityAQ(super.computeToxicity());
     }
 
     @Override
-    public void storm(double stormValue) {
-        super.setAirQuality(super.getAirQuality() - stormValue * 0.1);
+    public double computeAirQuality() {
+        double oxygenFactor = super.getOxygenLevel() - (altitude / 1000 * 0.5);
+        double score = (oxygenFactor * 2) + (super.getHumidity() * 0.6);
+        return Entity.roundScore(Entity.normalizeScore(score));
     }
 
     @Override

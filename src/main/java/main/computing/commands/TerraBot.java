@@ -1,5 +1,6 @@
 package main.computing.commands;
 
+import fileio.CommandInput;
 import lombok.Getter;
 import main.computing.io.OutputHandler;
 import main.computing.map.Cell;
@@ -111,7 +112,7 @@ public class TerraBot {
         outputHandler.simulationOutput("moveRobot", output, timestamp);
     }
 
-    public void rechargeBattery(int timestamp, int timeToCharge) {
+    public void rechargeBattery(int timestamp, CommandInput commandInput) {
         if (!simulation.hasStarted()) {
             outputHandler.simulationOutput("rechargeBattery",
                     "ERROR: Simulation not started. Cannot perform action",
@@ -125,6 +126,7 @@ public class TerraBot {
             return;
         }
 
+        int timeToCharge = commandInput.getTimeToCharge();
         int battery = simulation.getEnergyPoints();
         simulation.setEnergyPoints(battery + timeToCharge);
         simulation.setChargingTimestamp(timestamp + timeToCharge);

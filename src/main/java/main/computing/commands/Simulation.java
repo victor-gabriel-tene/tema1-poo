@@ -19,7 +19,7 @@ public class Simulation {
     private int territoryX;
     private int territoryY;
     private int energyPoints;
-    private int chargingTimestamp = 0;
+    private int chargingTimestamp;
 
     public Simulation(InputHandler inputHandler, OutputHandler outputHandler) {
         this.inputHandler = inputHandler;
@@ -43,6 +43,7 @@ public class Simulation {
         energyPoints = inputHandler.loadEnergyPoints(simulationId);
         map = inputHandler.loadMap(territoryX, territoryY, simulationId);
         started = true;
+        chargingTimestamp = 0;
         simulationId++;
 
         outputHandler.simulationOutput("startSimulation",
@@ -63,6 +64,7 @@ public class Simulation {
         energyPoints = 0;
         map = null;
         started = false;
+        chargingTimestamp = 0;
 
         outputHandler.simulationOutput("endSimulation",
                 "Simulation has ended.",

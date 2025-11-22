@@ -12,6 +12,7 @@ public abstract class Air extends Entity {
     private double airQuality;
     private double toxicityAQ;
     private double maxScore;
+    private boolean storm;
 
     public Air(String type, String name, double mass, double humidity, double temperature, double oxygenLevel) {
         super(type, name, mass);
@@ -21,16 +22,15 @@ public abstract class Air extends Entity {
         this.oxygenLevel = oxygenLevel;
     }
 
-    public double computeToxicity() {
-        return 100 * (1 - this.airQuality / this.maxScore);
-    }
+    public abstract double computeAirQuality();
+    public abstract String getSpecificPropertyName();
+    public abstract String getSpecificPropertyValue();
 
+    public double computeToxicity() {
+        double score = 100 * (1 - this.airQuality / this.maxScore);
+        return Entity.roundScore(Entity.normalizeScore(score));
+    }
     public boolean isToxic() {
         return toxicityAQ > (0.8 * maxScore);
     }
-
-    public abstract void storm(double stormValue);
-
-    public abstract String getSpecificPropertyName();
-    public abstract String getSpecificPropertyValue();
 }

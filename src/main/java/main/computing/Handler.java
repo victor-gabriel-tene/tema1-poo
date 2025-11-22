@@ -6,6 +6,7 @@ import fileio.CommandInput;
 import main.computing.commands.Debug;
 import main.computing.commands.Simulation;
 import main.computing.commands.TerraBot;
+import main.computing.commands.Weather;
 import main.computing.io.InputHandler;
 import main.computing.io.OutputHandler;
 
@@ -30,12 +31,15 @@ public final class Handler {
         Simulation simulation = new Simulation(inputHandler, outputHandler);
         Debug debug = new Debug(simulation);
         TerraBot terraBot = new TerraBot(simulation);
+        Weather weather = new Weather(simulation);
 
         ArrayList<CommandInput> commands = inputHandler.getCommands();
 
         while (commandId < commands.size()) {
             CommandInput commandInput = commands.get(commandId);
             timestamp = commandInput.getTimestamp();
+
+            weather.checkWeather(timestamp);
 
             switch (commandInput.getCommand()) {
                 case "startSimulation":
@@ -51,11 +55,13 @@ public final class Handler {
                     terraBot.moveRobot(timestamp);
                     break;
                 case "rechargeBattery":
-                    int timeToCharge = commandInput.getTimeToCharge();
-                    terraBot.rechargeBattery(timestamp, timeToCharge);
+                    terraBot.rechargeBattery(timestamp, commandInput);
                     break;
                 case "getEnergyStatus":
                     debug.getEnergyStatus(timestamp);
+                    break;
+                case "changeWeatherConditions":
+                    weather.changeWeatherConditions(timestamp, commandInput);
                     break;
                 case "endSimulation":
                     simulation.endSimulation(timestamp);

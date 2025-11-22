@@ -15,17 +15,15 @@ public class TemperateAir extends Air {
         super(type, name, mass, humidity, temperature, oxygenLevel);
         this.pollenLevel = pollenLevel;
 
-        super.setAirQuality((oxygenLevel * 2) + (humidity * 0.7) - (pollenLevel * 0.1));
-        super.setAirQuality(Entity.roundScore(Entity.normalizeScore(super.getAirQuality())));
-
+        super.setAirQuality(computeAirQuality());
         super.setMaxScore(84);
-
-        super.setToxicityAQ(Entity.roundScore(Entity.normalizeScore(super.computeToxicity())));
+        super.setToxicityAQ(super.computeToxicity());
     }
 
     @Override
-    public void storm(double stormValue) {
-        super.setAirQuality(super.getAirQuality());
+    public double computeAirQuality() {
+        double score = (super.getOxygenLevel() * 2) + (super.getHumidity() * 0.7) - (pollenLevel * 0.1);
+        return Entity.roundScore(Entity.normalizeScore(score));
     }
 
     @Override

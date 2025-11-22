@@ -15,27 +15,24 @@ public class DesertAir extends Air {
         super(type, name, mass, humidity, temperature, oxygenLevel);
         this.dustParticles = dustParticles;
 
-        super.setAirQuality((oxygenLevel * 2) - (dustParticles * 0.2) - (temperature * 0.3));
-        super.setAirQuality(Entity.roundScore(Entity.normalizeScore(super.getAirQuality())));
-
+        super.setAirQuality(computeAirQuality());
         super.setMaxScore(65);
-
-        super.setToxicityAQ(Entity.roundScore(Entity.normalizeScore(super.computeToxicity())));
+        super.setToxicityAQ(super.computeToxicity());
     }
 
     @Override
-    public void storm(double stormValue) {
-        boolean isStorm = (stormValue != 0);
-        super.setAirQuality(super.getAirQuality() - (isStorm ? 30 : 0));
+    public double computeAirQuality() {
+        double score = (super.getOxygenLevel() * 2) - (dustParticles * 0.2) - (super.getTemperature() * 0.3);
+        return Entity.roundScore(Entity.normalizeScore(score));
     }
 
     @Override
     public String getSpecificPropertyName() {
-        return "dustParticles";
+        return "desertStorm";
     }
 
     @Override
     public String getSpecificPropertyValue() {
-        return String.valueOf(dustParticles);
+        return String.valueOf(super.isStorm());
     }
 }
