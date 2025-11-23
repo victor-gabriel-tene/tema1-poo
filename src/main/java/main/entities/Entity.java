@@ -9,11 +9,13 @@ public abstract class Entity {
     private String type;
     private String name;
     private double mass;
+    private boolean scanned;
 
     public Entity(String type, String name, double mass) {
         this.type = type;
         this.name = name;
         this.mass = mass;
+        this.scanned = false;
     }
 
     public static double normalizeScore(double score) {

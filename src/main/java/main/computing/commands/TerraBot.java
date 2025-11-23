@@ -4,10 +4,9 @@ import fileio.CommandInput;
 import lombok.Getter;
 import main.computing.io.OutputHandler;
 import main.computing.map.Cell;
-import main.entities.Air;
-import main.entities.Animal;
-import main.entities.Plant;
-import main.entities.Soil;
+import main.entities.*;
+
+import java.util.ArrayList;
 
 @Getter
 public class TerraBot {
@@ -20,9 +19,12 @@ public class TerraBot {
     private int x = 0;
     private int y = 0;
 
+    private final ArrayList<Entity> inventory;
+
     public TerraBot(Simulation simulation) {
         this.simulation = simulation;
         this.outputHandler = simulation.getOutputHandler();
+        this.inventory = new ArrayList<>();
     }
 
     private static boolean isInsideMap(int x, int y, int size1, int size2) {
@@ -134,5 +136,85 @@ public class TerraBot {
         outputHandler.simulationOutput("rechargeBattery",
                 "Robot battery is charging.",
                 timestamp);
+    }
+
+    public void scanObject(int timestamp, CommandInput commandInput) {
+        if (!simulation.hasStarted()) {
+            outputHandler.simulationOutput("scanObject",
+                    "ERROR: Simulation not started. Cannot perform action",
+                    timestamp);
+            return;
+        }
+        if (timestamp < simulation.getChargingTimestamp()) {
+            outputHandler.simulationOutput("scanObject",
+                    "ERROR: Robot still charging. Cannot perform action",
+                    timestamp);
+            return;
+        }
+
+        final int scanCost = 7;
+        int battery = simulation.getEnergyPoints();
+        if (battery - scanCost < 0) {
+            outputHandler.simulationOutput("scanObject",
+                    "ERROR: Not enough battery left. Cannot perform action",
+                    timestamp);
+            return;
+        }
+        simulation.setEnergyPoints(battery - scanCost);
+
+        String color = commandInput.getColor();
+        String smell = commandInput.getSmell();
+        String sound = commandInput.getSound();
+        Cell[][] map = simulation.getMap();
+
+        if (color.equals("none") && smell.equals("none") && sound.equals("none")) {
+            Water water = map[x][y].getWater();
+
+            if (water == null) {
+                outputHandler.simulationOutput("scanObject",
+                        "ERROR: Object not found. Cannot perform action",
+                        timestamp);
+                return;
+            }
+
+            water.setScanned(true);
+            inventory.add(water);
+
+            outputHandler.simulationOutput("scanObject",
+                    "The scanned object is water",
+                    timestamp);
+        } else if (!color.equals("none") && !smell.equals("none") && sound.equals("none")) {
+            Plant plant = map[x][y].getPlant();
+
+            if (plant == null) {
+                outputHandler.simulationOutput("scanObject",
+                        "ERROR: Object not found. Cannot perform action",
+                        timestamp);
+                return;
+            }
+
+            plant.setScanned(true);
+            inventory.add(plant);
+
+            outputHandler.simulationOutput("scanObject",
+                    "The scanned object is a plant",
+                    timestamp);
+        } else if (!color.equals("none") && !smell.equals("none") && !sound.equals("none")) {
+            Animal animal = map[x][y].getAnimal();
+
+            if (animal == null) {
+                outputHandler.simulationOutput("scanObject",
+                        "ERROR: Object not found. Cannot perform action",
+                        timestamp);
+                return;
+            }
+
+            animal.setScanned(true);
+            inventory.add(animal);
+
+            outputHandler.simulationOutput("scanObject",
+                    "The scanned object is an animal",
+                    timestamp);
+        }
     }
 }
