@@ -32,7 +32,7 @@ public class TerraBot {
     }
 
     public void moveRobot(int timestamp) {
-        if (!simulation.hasStarted()) {
+        if (!simulation.isStarted()) {
             outputHandler.simulationOutput("moveRobot",
                     "ERROR: Simulation not started. Cannot perform action",
                     timestamp);
@@ -115,7 +115,7 @@ public class TerraBot {
     }
 
     public void rechargeBattery(int timestamp, CommandInput commandInput) {
-        if (!simulation.hasStarted()) {
+        if (!simulation.isStarted()) {
             outputHandler.simulationOutput("rechargeBattery",
                     "ERROR: Simulation not started. Cannot perform action",
                     timestamp);
@@ -139,7 +139,7 @@ public class TerraBot {
     }
 
     public void scanObject(int timestamp, CommandInput commandInput) {
-        if (!simulation.hasStarted()) {
+        if (!simulation.isStarted()) {
             outputHandler.simulationOutput("scanObject",
                     "ERROR: Simulation not started. Cannot perform action",
                     timestamp);
@@ -177,11 +177,11 @@ public class TerraBot {
                 return;
             }
 
-            water.setScanned(true);
+            water.setScanTimestamp(timestamp);
             inventory.add(water);
 
             outputHandler.simulationOutput("scanObject",
-                    "The scanned object is water",
+                    "The scanned object is water.",
                     timestamp);
         } else if (!color.equals("none") && !smell.equals("none") && sound.equals("none")) {
             Plant plant = map[x][y].getPlant();
@@ -193,11 +193,11 @@ public class TerraBot {
                 return;
             }
 
-            plant.setScanned(true);
+            plant.setScanTimestamp(timestamp);
             inventory.add(plant);
 
             outputHandler.simulationOutput("scanObject",
-                    "The scanned object is a plant",
+                    "The scanned object is a plant.",
                     timestamp);
         } else if (!color.equals("none") && !smell.equals("none") && !sound.equals("none")) {
             Animal animal = map[x][y].getAnimal();
@@ -209,11 +209,11 @@ public class TerraBot {
                 return;
             }
 
-            animal.setScanned(true);
+            animal.setScanTimestamp(timestamp);
             inventory.add(animal);
 
             outputHandler.simulationOutput("scanObject",
-                    "The scanned object is an animal",
+                    "The scanned object is an animal.",
                     timestamp);
         }
     }

@@ -26,7 +26,10 @@ public class Water extends Entity {
         this.turbidity = turbidity;
         this.contaminantIndex = contaminantIndex;
         this.isFrozen = isFrozen;
+        this.waterQuality = computeWaterQuality();
+    }
 
+    public double computeWaterQuality() {
         double purityScore = purity / 100;
         double pHScore = 1 - abs(pH - 7.5) / 7.5;
         double salinityScore = 1 - (salinity / 350);
@@ -40,5 +43,19 @@ public class Water extends Entity {
                 + 0.1 * turbidityScore
                 + 0.15 * contaminantScore
                 + 0.2 * frozenScore) * 100;
+
+        return waterQuality;
+    }
+
+    public void interactWith(Air air) {
+        air.setHumidity(air.getHumidity() + 0.1);
+    }
+
+    public void interactWith(Soil soil) {
+        soil.setWaterRetention(soil.getWaterRetention() + 0.1);
+    }
+
+    public void interactWith(Plant plant) {
+        plant.setGrowthFactor(plant.getGrowthFactor() + 0.2);
     }
 }

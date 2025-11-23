@@ -24,4 +24,13 @@ public abstract class Soil extends Entity {
 
     public abstract String getSpecificPropertyName();
     public abstract String getSpecificPropertyValue();
+
+    public void interactWith(Plant plant) {
+        if (plant == null) {
+            return;
+        }
+
+        double score = plant.getGrowthFactor() + 0.2;
+        plant.setGrowthFactor(Entity.roundScore(Entity.normalizeScore(score)));
+    }
 }

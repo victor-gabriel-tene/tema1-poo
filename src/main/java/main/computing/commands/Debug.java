@@ -14,7 +14,7 @@ public class Debug {
     }
 
     public void printEnvConditions(int timestamp, int x, int y) {
-        if (!simulation.hasStarted()) {
+        if (!simulation.isStarted()) {
             outputHandler.simulationOutput("printEnvConditions",
                     "ERROR: Simulation not started. Cannot perform action",
                     timestamp);
@@ -32,7 +32,7 @@ public class Debug {
     }
 
     public void printMap(int timestamp) {
-        if (!simulation.hasStarted()) {
+        if (!simulation.isStarted()) {
             outputHandler.simulationOutput("printMap",
                     "ERROR: Simulation not started. Cannot perform action",
                     timestamp);
@@ -75,7 +75,7 @@ public class Debug {
     }
 
     public void getEnergyStatus(int timestamp) {
-        if (!simulation.hasStarted()) {
+        if (!simulation.isStarted()) {
             outputHandler.simulationOutput("getEnergyStatus",
                     "ERROR: Simulation not started. Cannot perform action",
                     timestamp);

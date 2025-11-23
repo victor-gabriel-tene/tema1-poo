@@ -33,4 +33,14 @@ public abstract class Air extends Entity {
     public boolean isToxic() {
         return toxicityAQ > (0.8 * maxScore);
     }
+
+    public void interactWith(Animal animal) {
+        if (animal == null) {
+            return;
+        }
+
+        if (this.isToxic()) {
+            animal.setState("sick");
+        }
+    }
 }

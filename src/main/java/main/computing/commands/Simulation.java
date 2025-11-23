@@ -5,6 +5,7 @@ import lombok.Setter;
 import main.computing.io.InputHandler;
 import main.computing.io.OutputHandler;
 import main.computing.map.Cell;
+import main.entities.*;
 
 @Getter
 @Setter
@@ -24,10 +25,6 @@ public class Simulation {
     public Simulation(InputHandler inputHandler, OutputHandler outputHandler) {
         this.inputHandler = inputHandler;
         this.outputHandler = outputHandler;
-    }
-
-    public boolean hasStarted() {
-        return started;
     }
 
     public void startSimulation(int timestamp) {
@@ -69,5 +66,34 @@ public class Simulation {
         outputHandler.simulationOutput("endSimulation",
                 "Simulation has ended.",
                 timestamp);
+    }
+
+    public void computeInteractions(int timestamp) {
+        for (int x = 0; x < territoryX; x++) {
+            for (int y = 0; y < territoryY; y++) {
+                Air air = map[x][y].getAir();
+                Soil soil = map[x][y].getSoil();
+                Water water = map[x][y].getWater();
+                Plant plant = map[x][y].getPlant();
+                Animal animal = map[x][y].getAnimal();
+
+//                if (animal != null && timestamp > animal.getScanTimestamp()) {
+//                    air.interactWith(animal);
+//                }
+
+                if (plant != null && timestamp > plant.getScanTimestamp()) {
+                    soil.interactWith(plant);
+                    if (plant.isDead()) {
+                        map[x][y].setPlant(null);
+                    }
+                }
+
+                if (plant != null && timestamp > plant.getScanTimestamp()) {
+                    plant.interactWith(air);
+                    air.setAirQuality(air.computeAirQuality());
+                    air.setToxicityAQ(air.computeToxicity());
+                }
+            }
+        }
     }
 }

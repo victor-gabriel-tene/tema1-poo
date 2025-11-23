@@ -23,7 +23,7 @@ public abstract class Plant extends Entity {
     private final double MATURE_OXYGEN = 0.7;
     private final double OLD_OXYGEN = 0.4;
 
-    private final double GROWTH_THRESHOLD = 1.0;
+    private static final double GROWTH_THRESHOLD = 1.0;
 
     public Plant(String type, String name, double mass) {
         super(type, name, mass);
@@ -31,12 +31,9 @@ public abstract class Plant extends Entity {
         this.maturity = MaturityLevel.YOUNG_LEVEL;
     }
 
-    public boolean grow() {
-        if (this.maturity == MaturityLevel.DEAD_LEVEL) {
-            return true;
-        }
-
-        if (this.growthFactor > GROWTH_THRESHOLD) {
+    public boolean isDead() {
+        if (this.growthFactor >= GROWTH_THRESHOLD) {
+            this.growthFactor = 0.0;
             maturity = MaturityLevel.values()[maturity.ordinal() + 1];
 
             if (maturity == MaturityLevel.MATURE_LEVEL) {
@@ -51,11 +48,8 @@ public abstract class Plant extends Entity {
         return false;
     }
 
-    public double getOxygenLevel() {
-        if (maturity == MaturityLevel.DEAD_LEVEL) {
-            return 0.0;
-        }
-
-        return baseOxygen + bonusOxygen;
+    public void interactWith(Air air) {
+        double newOxygenLevel = air.getOxygenLevel() + baseOxygen + bonusOxygen;
+        air.setOxygenLevel(Entity.roundScore(Entity.normalizeScore(newOxygenLevel)));
     }
 }

@@ -32,6 +32,7 @@ public class Weather {
                 if (air.getType().equals(type)) {
                     double currentAirQuality = air.getAirQuality();
                     air.setAirQuality(currentAirQuality + airQualityModifier);
+                    air.setToxicityAQ(air.computeToxicity());
                     air.setStorm(true);
                 }
             }
@@ -49,6 +50,7 @@ public class Weather {
 
                 if (air.getType().equals(type)) {
                     air.setAirQuality(air.computeAirQuality());
+                    air.setToxicityAQ(air.computeToxicity());
                     air.setStorm(false);
                 }
             }
@@ -56,7 +58,7 @@ public class Weather {
     }
 
     public void changeWeatherConditions(int timestamp, CommandInput commandInput) {
-        if (!simulation.hasStarted()) {
+        if (!simulation.isStarted()) {
             outputHandler.simulationOutput("changeWeatherConditions",
                     "ERROR: Simulation not started. Cannot perform action",
                     timestamp);
