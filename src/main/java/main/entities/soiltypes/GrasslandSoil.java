@@ -15,10 +15,22 @@ public class GrasslandSoil extends Soil {
         super(type, name, mass, nitrogen, waterRetention, soilpH, organicMatter);
         this.rootDensity = rootDensity;
 
-        super.setSoilQuality((nitrogen * 1.3) + (organicMatter * 1.5) + (rootDensity * 0.8));
-        super.setSoilQuality(Entity.roundScore(Entity.normalizeScore(super.getSoilQuality())));
+        super.setSoilQuality(computeSoilQuality());
+        super.setBlockProbability(computeBlockProbability());
+    }
 
-        super.setBlockProbability(((50 - rootDensity) + waterRetention * 0.5) / 75 * 100);
+    @Override
+    public double computeSoilQuality() {
+        double score = (super.getNitrogen() * 1.3) +
+                (super.getOrganicMatter() * 1.5) +
+                (rootDensity * 0.8);
+        return Entity.roundScore(Entity.normalizeScore(score));
+    }
+
+    @Override
+    public double computeBlockProbability() {
+        double score = ((50 - rootDensity) + super.getWaterRetention() * 0.5) / 75 * 100;
+        return Entity.roundScore(Entity.normalizeScore(score));
     }
 
     @Override

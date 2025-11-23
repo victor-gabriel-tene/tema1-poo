@@ -15,10 +15,22 @@ public class SwampSoil extends Soil {
         super(type, name, mass, nitrogen, waterRetention, soilpH, organicMatter);
         this.waterLogging = waterLogging;
 
-        super.setSoilQuality((nitrogen * 1.1) + (organicMatter * 2.2) - (waterLogging * 5));
-        super.setSoilQuality(Entity.roundScore(Entity.normalizeScore(super.getSoilQuality())));
+        super.setSoilQuality(computeSoilQuality());
+        super.setBlockProbability(computeBlockProbability());
+    }
 
-        super.setBlockProbability(waterLogging * 10);
+    @Override
+    public double computeSoilQuality() {
+        double score = (super.getNitrogen() * 1.1) +
+                (super.getOrganicMatter() * 2.2) -
+                (waterLogging * 5);
+        return Entity.roundScore(Entity.normalizeScore(score));
+    }
+
+    @Override
+    public double computeBlockProbability() {
+        double score = waterLogging * 10;
+        return Entity.roundScore(Entity.normalizeScore(score));
     }
 
     @Override

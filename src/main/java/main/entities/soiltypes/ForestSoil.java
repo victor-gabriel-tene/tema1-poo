@@ -15,10 +15,23 @@ public class ForestSoil extends Soil {
         super(type, name, mass, nitrogen, waterRetention, soilpH, organicMatter);
         this.leafLitter = leafLitter;
 
-        super.setSoilQuality((nitrogen * 1.2) + (organicMatter * 2) + (waterRetention * 1.5) + (leafLitter * 0.3));
-        super.setSoilQuality(Entity.roundScore(Entity.normalizeScore(super.getSoilQuality())));
+        super.setSoilQuality(computeSoilQuality());
+        super.setBlockProbability(computeBlockProbability());
+    }
 
-        super.setBlockProbability((waterRetention * 0.6 + leafLitter * 0.4) / 80 * 100);
+    @Override
+    public double computeSoilQuality() {
+        double score = (super.getNitrogen() * 1.2) +
+                (super.getOrganicMatter() * 2) +
+                (super.getWaterRetention() * 1.5) +
+                (leafLitter * 0.3);
+        return Entity.roundScore(Entity.normalizeScore(score));
+    }
+
+    @Override
+    public double computeBlockProbability() {
+        double score = (super.getWaterRetention() * 0.6 + leafLitter * 0.4) / 80 * 100;
+        return Entity.roundScore(Entity.normalizeScore(score));
     }
 
     @Override

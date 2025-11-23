@@ -22,14 +22,12 @@ public abstract class Soil extends Entity {
         this.organicMatter = organicMatter;
     }
 
+    public abstract double computeSoilQuality();
+    public abstract double computeBlockProbability();
     public abstract String getSpecificPropertyName();
     public abstract String getSpecificPropertyValue();
 
     public void interactWith(Plant plant) {
-        if (plant == null) {
-            return;
-        }
-
         double score = plant.getGrowthFactor() + 0.2;
         plant.setGrowthFactor(Entity.roundScore(Entity.normalizeScore(score)));
     }

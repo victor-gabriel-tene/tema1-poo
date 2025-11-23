@@ -26,12 +26,13 @@ public final class Handler {
         OutputHandler outputHandler = new OutputHandler(output);
 
         int timestamp = 1;
+        int lastTimestamp = 0;
         int commandId = 0;
 
         Simulation simulation = new Simulation(inputHandler, outputHandler);
-        Debug debug = new Debug(simulation);;
-        TerraBot terraBot = new TerraBot(simulation);;
-        Weather weather = new Weather(simulation);;
+        Debug debug = new Debug(simulation);
+        TerraBot terraBot = new TerraBot(simulation);
+        Weather weather = new Weather(simulation);
 
         ArrayList<CommandInput> commands = inputHandler.getCommands();
 
@@ -40,13 +41,16 @@ public final class Handler {
             timestamp = commandInput.getTimestamp();
 
             if (simulation.isStarted()) {
-                simulation.computeInteractions(timestamp);
+                simulation.computeInteractions(lastTimestamp, timestamp);
                 weather.checkWeather(timestamp);
             }
 
             switch (commandInput.getCommand()) {
                 case "startSimulation":
                     simulation.startSimulation(timestamp);
+                    debug = new Debug(simulation);
+                    terraBot = new TerraBot(simulation);
+                    weather = new Weather(simulation);
                     break;
                 case "printEnvConditions":
                     debug.printEnvConditions(timestamp, terraBot.getX(), terraBot.getY());
@@ -77,6 +81,7 @@ public final class Handler {
             }
 
             commandId++;
+            lastTimestamp = timestamp;
         }
     }
 }

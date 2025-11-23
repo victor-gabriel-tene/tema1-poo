@@ -15,10 +15,22 @@ public class TundraSoil extends Soil {
         super(type, name, mass, nitrogen, waterRetention, soilpH, organicMatter);
         this.permafrostDepth = permafrostDepth;
 
-        super.setSoilQuality((nitrogen * 0.7) + (organicMatter * 0.5) - (permafrostDepth * 1.5));
-        super.setSoilQuality(Entity.roundScore(Entity.normalizeScore(super.getSoilQuality())));
+        super.setSoilQuality(computeSoilQuality());
+        super.setBlockProbability(computeBlockProbability());
+    }
 
-        super.setBlockProbability((50 - permafrostDepth) / 50 * 100);
+    @Override
+    public double computeSoilQuality() {
+        double score = (super.getNitrogen() * 0.7) +
+                (super.getOrganicMatter() * 0.5) -
+                (permafrostDepth * 1.5);
+        return Entity.roundScore(Entity.normalizeScore(score));
+    }
+
+    @Override
+    public double computeBlockProbability() {
+        double score = (50 - permafrostDepth) / 50 * 100;
+        return Entity.roundScore(Entity.normalizeScore(score));
     }
 
     @Override

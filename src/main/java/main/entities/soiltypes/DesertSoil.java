@@ -15,10 +15,22 @@ public class DesertSoil extends Soil {
         super(type, name, mass, nitrogen, waterRetention, soilpH, organicMatter);
         this.salinity = salinity;
 
-        super.setSoilQuality((nitrogen * 0.5) + (waterRetention * 0.3) - (salinity * 2));
-        super.setSoilQuality(Entity.roundScore(Entity.normalizeScore(super.getSoilQuality())));
+        super.setSoilQuality(computeSoilQuality());
+        super.setBlockProbability(computeBlockProbability());
+    }
 
-        super.setBlockProbability((100 - waterRetention + salinity) / 100 * 100);
+    @Override
+    public double computeSoilQuality() {
+        double score = (super.getNitrogen() * 0.5) +
+                (super.getWaterRetention() * 0.3) -
+                (salinity * 2);
+        return Entity.roundScore(Entity.normalizeScore(score));
+    }
+
+    @Override
+    public double computeBlockProbability() {
+        double score = (100 - super.getWaterRetention() + salinity) / 100 * 100;
+        return Entity.roundScore(Entity.normalizeScore(score));
     }
 
     @Override
