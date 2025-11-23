@@ -3,10 +3,7 @@ package main.computing;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import fileio.InputLoader;
 import fileio.CommandInput;
-import main.computing.commands.Debug;
-import main.computing.commands.Simulation;
-import main.computing.commands.TerraBot;
-import main.computing.commands.Weather;
+import main.computing.commands.*;
 import main.computing.io.InputHandler;
 import main.computing.io.OutputHandler;
 
@@ -33,6 +30,7 @@ public final class Handler {
         Debug debug = new Debug(simulation);
         TerraBot terraBot = new TerraBot(simulation);
         Weather weather = new Weather(simulation);
+        Environment environment = new Environment(simulation);
 
         ArrayList<CommandInput> commands = inputHandler.getCommands();
 
@@ -41,7 +39,7 @@ public final class Handler {
             timestamp = commandInput.getTimestamp();
 
             if (simulation.isStarted()) {
-                simulation.computeInteractions(lastTimestamp, timestamp);
+                environment.computeInteractions(lastTimestamp, timestamp);
                 weather.checkWeather(timestamp);
             }
 
@@ -51,6 +49,7 @@ public final class Handler {
                     debug = new Debug(simulation);
                     terraBot = new TerraBot(simulation);
                     weather = new Weather(simulation);
+                    environment = new Environment(simulation);
                     break;
                 case "printEnvConditions":
                     debug.printEnvConditions(timestamp, terraBot.getX(), terraBot.getY());
