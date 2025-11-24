@@ -15,7 +15,7 @@ public class MontainAir extends Air {
         super(type, name, mass, humidity, temperature, oxygenLevel);
         this.altitude = altitude;
 
-        super.setAirQuality(computeAirQuality());
+        super.setAirQuality(this.computeAirQuality());
         super.setMaxScore(78);
         super.setToxicityAQ(super.computeToxicity());
     }

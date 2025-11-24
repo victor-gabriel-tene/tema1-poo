@@ -15,7 +15,7 @@ public class TemperateAir extends Air {
         super(type, name, mass, humidity, temperature, oxygenLevel);
         this.pollenLevel = pollenLevel;
 
-        super.setAirQuality(computeAirQuality());
+        super.setAirQuality(this.computeAirQuality());
         super.setMaxScore(84);
         super.setToxicityAQ(super.computeToxicity());
     }

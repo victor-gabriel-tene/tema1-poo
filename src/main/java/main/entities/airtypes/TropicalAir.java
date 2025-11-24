@@ -15,7 +15,7 @@ public class TropicalAir extends Air {
         super(type, name, mass, humidity, temperature, oxygenLevel);
         this.co2Level = co2Level;
 
-        super.setAirQuality(computeAirQuality());
+        super.setAirQuality(this.computeAirQuality());
         super.setMaxScore(82);
         super.setToxicityAQ(super.computeToxicity());
     }

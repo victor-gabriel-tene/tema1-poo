@@ -35,10 +35,6 @@ public abstract class Air extends Entity {
     }
 
     public void interactWith(Animal animal) {
-        if (animal == null) {
-            return;
-        }
-
         if (this.isToxic()) {
             animal.setState("sick");
         }

@@ -10,9 +10,6 @@ import java.util.ArrayList;
 
 @Getter
 public class TerraBot {
-    private static final int[] directionX = { 0, 1, 0, -1 };
-    private static final int[] directionY = { 1, 0, -1, 0 };
-
     private final Simulation simulation;
     private final OutputHandler outputHandler;
 
@@ -45,6 +42,10 @@ public class TerraBot {
             return;
         }
 
+        final int directionCount = 4;
+        final int[] directionX = { 0, 1, 0, -1 };
+        final int[] directionY = { 1, 0, -1, 0 };
+
         int battery = simulation.getEnergyPoints();
 
         int territoryX = simulation.getTerritoryX();
@@ -54,7 +55,7 @@ public class TerraBot {
         int bestScore = Integer.MAX_VALUE;
         int bestX = 0, bestY = 0;
 
-        for (int direction = 0; direction < directionX.length; direction++) {
+        for (int direction = 0; direction < directionCount; direction++) {
             int newX = x + directionX[direction];
             int newY = y + directionY[direction];
 
@@ -160,7 +161,6 @@ public class TerraBot {
                     timestamp);
             return;
         }
-        simulation.setEnergyPoints(battery - scanCost);
 
         String color = commandInput.getColor();
         String smell = commandInput.getSmell();
@@ -177,6 +177,7 @@ public class TerraBot {
                 return;
             }
 
+            simulation.setEnergyPoints(battery - scanCost);
             water.setScanTimestamp(timestamp);
             inventory.add(water);
 
@@ -193,6 +194,7 @@ public class TerraBot {
                 return;
             }
 
+            simulation.setEnergyPoints(battery - scanCost);
             plant.setScanTimestamp(timestamp);
             inventory.add(plant);
 
@@ -209,6 +211,7 @@ public class TerraBot {
                 return;
             }
 
+            simulation.setEnergyPoints(battery - scanCost);
             animal.setScanTimestamp(timestamp);
             inventory.add(animal);
 

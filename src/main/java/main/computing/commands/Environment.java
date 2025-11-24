@@ -5,7 +5,7 @@ import main.entities.*;
 
 public class Environment {
     private final Simulation simulation;
-    Cell[][] map;
+    private final Cell[][] map;
 
     public Environment(Simulation simulation) {
         this.simulation = simulation;
@@ -76,13 +76,194 @@ public class Environment {
     }
 
     private void animalInteraction(int x, int y, int timestamp) {
+        Animal animal = map[x][y].getAnimal();
+        if (animal != null && timestamp > animal.getScanTimestamp()) {
+            Soil soil = map[x][y].getSoil();
+            animal.interactWith(soil);
 
+            if (timestamp % 2 == animal.getScanTimestamp() % 2) {
+                moveAnimal(x, y, timestamp);
+            } else {
+                feedAnimal(x, y, timestamp);
+            }
+        }
+    }
+
+    private static boolean isInsideMap(int x, int y, int size1, int size2) {
+        return x >= 0 && y >= 0 && x < size1 && y < size2;
+    }
+
+    private void moveAnimal(int x, int y, int timestamp) {
+        final int directionCount = 4;
+        final int[] directionX = { 0, 1, 0, -1 };
+        final int[] directionY = { 1, 0, -1, 0 };
+
+        final int territoryX = simulation.getTerritoryX();
+        final int territoryY = simulation.getTerritoryY();
+
+        Animal animal = map[x][y].getAnimal();
+        boolean found = false;
+        int finalNewX = 0;
+        int finalNewY = 0;
+        double waterQuality = 0.0;
+
+        // plant & water
+        for (int direction = 0; direction < directionCount; direction++) {
+            int newX = x + directionX[direction];
+            int newY = y + directionY[direction];
+
+            if (isInsideMap(newX, newY, territoryX,  territoryY)) {
+                Water water = map[x][y].getWater();
+                Plant plant = map[x][y].getPlant();
+                boolean hasWater = water != null && timestamp > water.getScanTimestamp();
+                boolean hasPlant = plant != null && timestamp > plant.getScanTimestamp();
+
+                if (hasWater && hasPlant && water.getWaterQuality() > waterQuality) {
+                    if (!animal.isCarnivoreOrParasite() && map[newX][newY].getAnimal() != null) {
+                        continue;
+                    }
+
+                    finalNewX = newX;
+                    finalNewY = newY;
+                    waterQuality = water.getWaterQuality();
+                    found = true;
+                }
+            }
+        }
+        if (found) {
+            return;
+        }
+
+        // only plant
+        for (int direction = 0; direction < directionCount; direction++) {
+            int newX = x + directionX[direction];
+            int newY = y + directionY[direction];
+
+            if (isInsideMap(newX, newY, territoryX,  territoryY)) {
+                Plant plant = map[x][y].getPlant();
+                boolean hasPlant = plant != null && timestamp > plant.getScanTimestamp();
+
+                if (hasPlant) {
+                    if (!animal.isCarnivoreOrParasite() && map[newX][newY].getAnimal() != null) {
+                        continue;
+                    }
+
+                    finalNewX = newX;
+                    finalNewY = newY;
+                    found = true;
+                    break;
+                }
+            }
+        }
+        if (found) {
+            return;
+        }
+
+        // only water
+        waterQuality = 0.0;
+        for (int direction = 0; direction < directionCount; direction++) {
+            int newX = x + directionX[direction];
+            int newY = y + directionY[direction];
+
+            if (isInsideMap(newX, newY, territoryX,  territoryY)) {
+                Water water = map[x][y].getWater();
+                boolean hasWater = water != null && timestamp > water.getScanTimestamp();
+
+                if (hasWater && water.getWaterQuality() > waterQuality) {
+                    if (!animal.isCarnivoreOrParasite() && map[newX][newY].getAnimal() != null) {
+                        continue;
+                    }
+
+                    finalNewX = newX;
+                    finalNewY = newY;
+                    waterQuality = water.getWaterQuality();
+                    found = true;
+                }
+            }
+        }
+        if (found) {
+            return;
+        }
+
+        // no plant & no water
+        for (int direction = 0; direction < directionCount; direction++) {
+            int newX = x + directionX[direction];
+            int newY = y + directionY[direction];
+
+            if (isInsideMap(newX, newY, territoryX,  territoryY)) {
+                if (!animal.isCarnivoreOrParasite() && map[newX][newY].getAnimal() != null) {
+                    continue;
+                }
+
+                finalNewX = newX;
+                finalNewY = newY;
+                break;
+            }
+        }
+
+        Animal neighbour = map[finalNewX][finalNewY].getAnimal();
+        if (animal.isCarnivoreOrParasite() && neighbour != null) {
+            double newMass = animal.getMass() + neighbour.getMass();
+            animal.setMass(Entity.roundScore(Entity.normalizeScore(newMass)));
+            animal.setOrganicMatterToAdd(0.5);
+            animal.setState("well-fed");
+        } else {
+            animal.setState("hungry");
+        }
+        map[finalNewX][finalNewY].setAnimal(animal);
+        map[x][y].setAnimal(null);
+    }
+
+    private void feedAnimal(int x, int y, int timestamp) {
+        Animal animal = map[x][y].getAnimal();
+        Water water = map[x][y].getWater();
+        Plant plant = map[x][y].getPlant();
+
+        boolean waterExists = water != null && timestamp > water.getScanTimestamp();
+        boolean plantExists = plant != null && timestamp > plant.getScanTimestamp();
+
+        if (waterExists && plantExists) {
+            final double intakeRate = 0.08;
+            double plantMass = plant.getMass();
+            double waterToDrink = Math.min(animal.getMass() * intakeRate, water.getMass());
+
+            map[x][y].setPlant(null);
+            water.setMass(water.getMass() - waterToDrink);
+            if (water.getMass() == 0) {
+                map[x][y].setWater(null);
+            }
+
+            double newMass = animal.getMass() + plantMass + waterToDrink;
+            animal.setMass(Entity.roundScore(Entity.normalizeScore(newMass)));
+            animal.setOrganicMatterToAdd(0.8);
+            animal.setState("well-fed");
+        } else if (plantExists) {
+            double plantMass = plant.getMass();
+            double newMass = animal.getMass() + plantMass;
+            animal.setMass(Entity.roundScore(Entity.normalizeScore(newMass)));
+            animal.setOrganicMatterToAdd(0.5);
+            animal.setState("well-fed");
+        } else if (waterExists) {
+            final double intakeRate = 0.08;
+            double waterToDrink = Math.min(animal.getMass() * intakeRate, water.getMass());
+
+            water.setMass(water.getMass() - waterToDrink);
+            if (water.getMass() == 0) {
+                map[x][y].setWater(null);
+            }
+
+            double newMass = animal.getMass() + waterToDrink;
+            animal.setMass(Entity.roundScore(Entity.normalizeScore(newMass)));
+            animal.setOrganicMatterToAdd(0.5);
+            animal.setState("well-fed");
+        } else {
+            animal.setState("hungry");
+        }
     }
 
     public void computeInteractions(int lastTimestamp, int currentTimestamp) {
         int territoryX = simulation.getTerritoryX();
         int territoryY = simulation.getTerritoryY();
-        Cell[][] map = simulation.getMap();
 
         for (int timestamp = lastTimestamp + 1; timestamp <= currentTimestamp; timestamp++) {
             for (int x = 0; x < territoryX; x++) {

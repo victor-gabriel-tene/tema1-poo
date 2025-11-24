@@ -8,6 +8,7 @@ import lombok.Setter;
 public class Animal extends Entity {
     private String state;
     private double attackProbability;
+    private double organicMatterToAdd = 0.0;
 
     public Animal(String type, String name, double mass) {
         super(type, name, mass);
@@ -16,5 +17,18 @@ public class Animal extends Entity {
 
     public static double computeAttackProbability(int probability) {
         return (100 - probability) / 10.0;
+    }
+
+    public boolean isCarnivoreOrParasite() {
+        return state.equals("Carnivores") || state.equals("Parasites");
+    }
+
+    public void interactWith(Soil soil) {
+        double score = soil.getOrganicMatter() + organicMatterToAdd;
+        this.organicMatterToAdd = 0.0;
+
+        if (state.equals("well-fed")) {
+            soil.setOrganicMatter(Entity.roundScore(Entity.normalizeScore(score)));
+        }
     }
 }

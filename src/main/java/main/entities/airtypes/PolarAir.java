@@ -17,7 +17,7 @@ public class PolarAir extends Air {
         super(type, name, mass, humidity, temperature, oxygenLevel);
         this.iceCrystalConcentration = iceCrystalConcentration;
 
-        super.setAirQuality(computeAirQuality());
+        super.setAirQuality(this.computeAirQuality());
         super.setMaxScore(142);
         super.setToxicityAQ(super.computeToxicity());
     }

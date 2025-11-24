@@ -15,7 +15,7 @@ public class DesertAir extends Air {
         super(type, name, mass, humidity, temperature, oxygenLevel);
         this.dustParticles = dustParticles;
 
-        super.setAirQuality(computeAirQuality());
+        super.setAirQuality(this.computeAirQuality());
         super.setMaxScore(65);
         super.setToxicityAQ(super.computeToxicity());
     }
