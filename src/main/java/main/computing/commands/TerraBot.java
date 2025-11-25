@@ -7,6 +7,7 @@ import main.computing.map.Cell;
 import main.entities.*;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 
 @Getter
 public class TerraBot {
@@ -17,11 +18,13 @@ public class TerraBot {
     private int y = 0;
 
     private final ArrayList<Entity> inventory;
+    private final HashMap<String, ArrayList<String>> facts;
 
     public TerraBot(Simulation simulation) {
         this.simulation = simulation;
         this.outputHandler = simulation.getOutputHandler();
         this.inventory = new ArrayList<>();
+        this.facts = new HashMap<>();
     }
 
     private static boolean isInsideMap(int x, int y, int size1, int size2) {
@@ -219,5 +222,58 @@ public class TerraBot {
                     "The scanned object is an animal.",
                     timestamp);
         }
+    }
+
+    public void learnFact(int timestamp, CommandInput commandInput) {
+        if (!simulation.isStarted()) {
+            outputHandler.simulationOutput("learnFact",
+                    "ERROR: Simulation not started. Cannot perform action",
+                    timestamp);
+            return;
+        }
+        if (timestamp < simulation.getChargingTimestamp()) {
+            outputHandler.simulationOutput("learnFact",
+                    "ERROR: Robot still charging. Cannot perform action",
+                    timestamp);
+            return;
+        }
+
+        String subject = commandInput.getSubject();
+        String components = commandInput.getComponents();
+        boolean found = false;
+
+        final int learnFactCost = 2;
+        int battery = simulation.getEnergyPoints();
+        if (battery - learnFactCost < 0) {
+            outputHandler.simulationOutput("learnFact",
+                    "ERROR: Not enough battery left. Cannot perform action",
+                    timestamp);
+            return;
+        }
+
+        for (Entity item : inventory) {
+            if (item.getName().equals(components)) {
+                ArrayList<String> itemFacts = facts.get(item.getName());
+                if (itemFacts == null) {
+                    itemFacts = new ArrayList<>();
+                }
+                itemFacts.add(subject);
+                facts.put(components, itemFacts);
+
+                simulation.setEnergyPoints(battery - learnFactCost);
+                found = true;
+                break;
+            }
+        }
+
+        if (!found) {
+            outputHandler.simulationOutput("learnFact",
+                    "ERROR: Subject not yet saved. Cannot perform action",
+                    timestamp);
+            return;
+        }
+        outputHandler.simulationOutput("learnFact",
+                "The fact has been successfully saved in the database.",
+                timestamp);
     }
 }

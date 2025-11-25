@@ -4,6 +4,9 @@ import main.computing.io.OutputHandler;
 import main.computing.map.Cell;
 import main.entities.*;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+
 public class Debug {
     private Simulation simulation;
     private OutputHandler outputHandler;
@@ -91,5 +94,23 @@ public class Debug {
         int energyPoints = simulation.getEnergyPoints();
         String output = String.format("TerraBot has %d energy points left.", energyPoints);
         outputHandler.simulationOutput("getEnergyStatus", output, timestamp);
+    }
+
+    public void printKnowledgeBase(int timestamp, ArrayList<Entity> inventory,
+                                   HashMap<String, ArrayList<String>> knowledgeBase) {
+        if (!simulation.isStarted()) {
+            outputHandler.simulationOutput("learnFact",
+                    "ERROR: Simulation not started. Cannot perform action",
+                    timestamp);
+            return;
+        }
+        if (timestamp < simulation.getChargingTimestamp()) {
+            outputHandler.simulationOutput("learnFact",
+                    "ERROR: Robot still charging. Cannot perform action",
+                    timestamp);
+            return;
+        }
+
+        outputHandler.knowledgeBaseOutput(timestamp, inventory, knowledgeBase);
     }
 }

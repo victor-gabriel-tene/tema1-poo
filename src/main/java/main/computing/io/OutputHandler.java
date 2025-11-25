@@ -5,6 +5,9 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import main.computing.map.Cell;
 import main.entities.*;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+
 import static main.Main.MAPPER;
 
 public class OutputHandler {
@@ -138,6 +141,36 @@ public class OutputHandler {
         }
         rootNode.set("output", outputNode);
 
+        rootNode.put("timestamp", timestamp);
+
+        output.add(rootNode);
+    }
+
+    public void knowledgeBaseOutput(int timestamp, ArrayList<Entity> inventory,
+                                    HashMap<String, ArrayList<String>> knowledgeBase) {
+        ObjectNode rootNode = MAPPER.createObjectNode();
+        ArrayNode outputNode =  MAPPER.createArrayNode();
+
+        for (Entity entity : inventory) {
+            ObjectNode currentNode = MAPPER.createObjectNode();
+
+            ArrayList<String> currentFacts =  knowledgeBase.get(entity.getName());
+            if (currentFacts == null) {
+                continue;
+            }
+
+            ArrayNode factsNode = MAPPER.createArrayNode();
+            for (String fact : currentFacts) {
+                factsNode.add(fact);
+            }
+
+            currentNode.put("topic", entity.getName());
+            currentNode.set("facts", factsNode);
+            outputNode.add(currentNode);
+        }
+
+        rootNode.put("command", "printKnowledgeBase");
+        rootNode.set("output", outputNode);
         rootNode.put("timestamp", timestamp);
 
         output.add(rootNode);

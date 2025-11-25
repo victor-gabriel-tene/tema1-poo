@@ -72,6 +72,12 @@ public final class Handler {
                 case "scanObject":
                     terraBot.scanObject(timestamp, commandInput);
                     break;
+                case "learnFact":
+                    terraBot.learnFact(timestamp, commandInput);
+                    break;
+                case "printKnowledgeBase":
+                    debug.printKnowledgeBase(timestamp, terraBot.getInventory(), terraBot.getFacts());
+                    break;
                 case "endSimulation":
                     simulation.endSimulation(timestamp);
                     break;
