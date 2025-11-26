@@ -50,6 +50,6 @@ public abstract class Plant extends Entity {
 
     public void interactWith(Air air) {
         double newOxygenLevel = air.getOxygenLevel() + baseOxygen + bonusOxygen;
-        air.setOxygenLevel(Entity.roundScore(Entity.normalizeScore(newOxygenLevel)));
+        air.setOxygenLevel(Entity.roundScore(newOxygenLevel));
     }
 }

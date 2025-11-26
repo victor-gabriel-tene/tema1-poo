@@ -276,4 +276,120 @@ public class TerraBot {
                 "The fact has been successfully saved in the database.",
                 timestamp);
     }
+
+    public void improveEnvironment(int timestamp, CommandInput commandInput) {
+        if (!simulation.isStarted()) {
+            outputHandler.simulationOutput("improveEnvironment",
+                    "ERROR: Simulation not started. Cannot perform action",
+                    timestamp);
+            return;
+        }
+        if (timestamp < simulation.getChargingTimestamp()) {
+            outputHandler.simulationOutput("improveEnvironment",
+                    "ERROR: Robot still charging. Cannot perform action",
+                    timestamp);
+            return;
+        }
+
+        final int improvementCost = 10;
+        int battery = simulation.getEnergyPoints();
+        if (battery - improvementCost < 0) {
+            outputHandler.simulationOutput("improveEnvironment",
+                    "ERROR: Not enough battery left. Cannot perform action",
+                    timestamp);
+            return;
+        }
+
+        String improvementType = commandInput.getImprovementType();
+        String type = commandInput.getType();
+        String name = commandInput.getName();
+
+        boolean factFound = switch (improvementType) {
+            case "plantVegetation" -> findFact("Method to plant " + name, name);
+            case "fertilizeSoil" -> findFact("Method to fertilize with " + name, name);
+            case "increaseHumidity" -> findFact("Method to increaseHumidity", name);
+            case "increaseMoisture" -> findFact("Method to increaseMoisture", name);
+            default -> false;
+        };
+        boolean itemFound = findItem(name, type);
+
+        if (!itemFound) {
+            outputHandler.simulationOutput("improveEnvironment",
+                    "ERROR: Subject not yet saved. Cannot perform action",
+                    timestamp);
+            return;
+        }
+        if (!factFound) {
+            outputHandler.simulationOutput("improveEnvironment",
+                    "ERROR: Fact not yet saved. Cannot perform action",
+                    timestamp);
+            return;
+        }
+
+        simulation.setEnergyPoints(battery - improvementCost);
+        Cell[][] map = simulation.getMap();
+        switch(improvementType) {
+            case "plantVegetation" -> {
+                Air air = map[x][y].getAir();
+                double newOxygenLevel = air.getOxygenLevel() + 0.3;
+                air.setOxygenLevel(Entity.roundScore(newOxygenLevel));
+
+                outputHandler.simulationOutput("improveEnvironment",
+                        String.format("The %s was planted successfully.", name),
+                        timestamp);
+            }
+            case "fertilizeSoil" -> {
+                Soil soil = map[x][y].getSoil();
+                double newOrganicMatter = soil.getOrganicMatter() + 0.3;
+                soil.setOrganicMatter(Entity.roundScore(newOrganicMatter));
+
+                outputHandler.simulationOutput("improveEnvironment",
+                        String.format("The %s was successfully fertilized using %s", soil.getName(), name),
+                        timestamp);
+            }
+            case "increaseHumidity" -> {
+                Air air = map[x][y].getAir();
+                double newHumidity = air.getHumidity() + 0.2;
+                air.setHumidity(Entity.roundScore(newHumidity));
+
+                outputHandler.simulationOutput("improveEnvironment",
+                        String.format("The soil was successfully increased using %s", name),
+                        timestamp);
+            }
+            case "increaseMoisture" -> {
+                Soil soil = map[x][y].getSoil();
+                double newWaterRetention = soil.getWaterRetention() + 0.2;
+                soil.setWaterRetention(Entity.roundScore(newWaterRetention));
+
+                outputHandler.simulationOutput("improveEnvironment",
+                        String.format("The moisture was successfully increased using %s", name),
+                        timestamp);
+            }
+            default -> {}
+        }
+    }
+
+    private boolean findFact(String subject, String component) {
+        ArrayList<String> currentFacts = facts.get(component);
+        if (currentFacts == null || currentFacts.isEmpty()) {
+            return false;
+        }
+
+        for (String fact : currentFacts) {
+            if (fact.equals(subject)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private boolean findItem(String name, String type) {
+        for (Entity item : inventory) {
+            if (item.getName().equals(name) && item.getType().equals(type)) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

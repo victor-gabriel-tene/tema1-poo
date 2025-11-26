@@ -78,6 +78,9 @@ public final class Handler {
                 case "printKnowledgeBase":
                     debug.printKnowledgeBase(timestamp, terraBot.getInventory(), terraBot.getFacts());
                     break;
+                case "improveEnvironment":
+                    terraBot.improveEnvironment(timestamp, commandInput);
+                    break;
                 case "endSimulation":
                     simulation.endSimulation(timestamp);
                     break;
