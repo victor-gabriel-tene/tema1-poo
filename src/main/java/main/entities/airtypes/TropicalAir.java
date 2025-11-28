@@ -33,6 +33,6 @@ public class TropicalAir extends Air {
 
     @Override
     public String getSpecificPropertyValue() {
-        return String.valueOf(Entity.roundScore(Entity.normalizeScore(co2Level)));
+        return String.valueOf(Entity.roundScore(co2Level));
     }
 }

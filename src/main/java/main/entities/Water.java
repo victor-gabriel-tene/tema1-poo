@@ -49,16 +49,16 @@ public class Water extends Entity {
 
     public void interactWith(Air air) {
         double score = air.getHumidity() + 0.1;
-        air.setHumidity(Entity.roundScore(Entity.normalizeScore(score)));
+        air.setHumidity(Entity.roundScore(score));
     }
 
     public void interactWith(Soil soil) {
         double score = soil.getWaterRetention() + 0.1;
-        soil.setWaterRetention(Entity.roundScore(Entity.normalizeScore(score)));
+        soil.setWaterRetention(Entity.roundScore(score));
     }
 
     public void interactWith(Plant plant) {
         double score = plant.getGrowthFactor() + 0.2;
-        plant.setGrowthFactor(Entity.roundScore(Entity.normalizeScore(score)));
+        plant.setGrowthFactor(Entity.roundScore(score));
     }
 }

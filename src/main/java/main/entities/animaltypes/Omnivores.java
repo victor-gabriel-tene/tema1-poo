@@ -7,6 +7,6 @@ public class Omnivores extends Animal {
 
     public Omnivores(String type, String name, double mass) {
         super(type, name, mass);
-        super.setAttackProbability(Animal.computeAttackProbability(probability));
+        super.setAttackProbability(computeAttackProbability(probability));
     }
 }

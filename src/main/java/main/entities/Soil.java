@@ -29,6 +29,6 @@ public abstract class Soil extends Entity {
 
     public void interactWith(Plant plant) {
         double score = plant.getGrowthFactor() + 0.2;
-        plant.setGrowthFactor(Entity.roundScore(Entity.normalizeScore(score)));
+        plant.setGrowthFactor(Entity.roundScore(score));
     }
 }

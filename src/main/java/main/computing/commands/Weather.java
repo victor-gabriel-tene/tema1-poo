@@ -104,7 +104,7 @@ public class Weather {
                 outputHandler.simulationOutput("changeWeatherConditions",
                         "ERROR: The weather change does not affect the environment. Cannot perform action",
                         timestamp);
-                break;
+                return;
         }
 
         outputHandler.simulationOutput("changeWeatherConditions",

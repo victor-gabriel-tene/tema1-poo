@@ -7,6 +7,6 @@ public class Carnivores extends Animal {
 
     public Carnivores(String type, String name, double mass) {
         super(type, name, mass);
-        super.setAttackProbability(Animal.computeAttackProbability(probability));
+        super.setAttackProbability(computeAttackProbability(probability));
     }
 }

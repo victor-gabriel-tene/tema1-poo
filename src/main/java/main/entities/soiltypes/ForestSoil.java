@@ -30,8 +30,8 @@ public class ForestSoil extends Soil {
 
     @Override
     public double computeBlockProbability() {
-        double score = (super.getWaterRetention() * 0.6 + leafLitter * 0.4) / 80 * 100;
-        return Entity.roundScore(Entity.normalizeScore(score));
+        return (super.getWaterRetention() * 0.6 + leafLitter * 0.4) / 80 * 100;
+//        return Entity.roundScore(Entity.normalizeScore(score));
     }
 
     @Override

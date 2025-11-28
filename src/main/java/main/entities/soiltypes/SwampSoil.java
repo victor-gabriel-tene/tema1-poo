@@ -29,8 +29,8 @@ public class SwampSoil extends Soil {
 
     @Override
     public double computeBlockProbability() {
-        double score = waterLogging * 10;
-        return Entity.roundScore(Entity.normalizeScore(score));
+        return waterLogging * 10;
+//        return Entity.roundScore(Entity.normalizeScore(score));
     }
 
     @Override

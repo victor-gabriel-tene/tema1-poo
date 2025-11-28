@@ -20,7 +20,7 @@ public class Animal extends Entity {
     }
 
     public boolean isCarnivoreOrParasite() {
-        return state.equals("Carnivores") || state.equals("Parasites");
+        return super.getType().equals("Carnivores") || super.getType().equals("Parasites");
     }
 
     public void interactWith(Soil soil) {
@@ -28,7 +28,7 @@ public class Animal extends Entity {
         this.organicMatterToAdd = 0.0;
 
         if (state.equals("well-fed")) {
-            soil.setOrganicMatter(Entity.roundScore(Entity.normalizeScore(score)));
+            soil.setOrganicMatter(Entity.roundScore(score));
         }
     }
 }

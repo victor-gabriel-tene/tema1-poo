@@ -18,7 +18,7 @@ public abstract class Entity {
         this.scanTimestamp = Integer.MAX_VALUE;
     }
 
-    public static double normalizeScore(double score) {
+    public static double  normalizeScore(double score) {
         return Math.max(0, Math.min(100, score));
     }
 

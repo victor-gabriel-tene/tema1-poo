@@ -29,8 +29,8 @@ public class GrasslandSoil extends Soil {
 
     @Override
     public double computeBlockProbability() {
-        double score = ((50 - rootDensity) + super.getWaterRetention() * 0.5) / 75 * 100;
-        return Entity.roundScore(Entity.normalizeScore(score));
+        return ((50 - rootDensity) + super.getWaterRetention() * 0.5) / 75 * 100;
+//        return Entity.roundScore(Entity.normalizeScore(score));
     }
 
     @Override

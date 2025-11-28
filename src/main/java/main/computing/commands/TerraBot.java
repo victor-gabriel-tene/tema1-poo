@@ -160,7 +160,7 @@ public class TerraBot {
         int battery = simulation.getEnergyPoints();
         if (battery - scanCost < 0) {
             outputHandler.simulationOutput("scanObject",
-                    "ERROR: Not enough battery left. Cannot perform action",
+                    "ERROR: Not enough energy to perform action",
                     timestamp);
             return;
         }
@@ -252,7 +252,7 @@ public class TerraBot {
         }
 
         for (Entity item : inventory) {
-            if (item.getName().equals(components)) {
+            if (item.getName().equals(components) && checkIfUnique(components, subject)) {
                 ArrayList<String> itemFacts = facts.get(item.getName());
                 if (itemFacts == null) {
                     itemFacts = new ArrayList<>();
@@ -301,17 +301,16 @@ public class TerraBot {
         }
 
         String improvementType = commandInput.getImprovementType();
-        String type = commandInput.getType();
         String name = commandInput.getName();
 
         boolean factFound = switch (improvementType) {
             case "plantVegetation" -> findFact("Method to plant " + name, name);
             case "fertilizeSoil" -> findFact("Method to fertilize with " + name, name);
-            case "increaseHumidity" -> findFact("Method to increaseHumidity", name);
-            case "increaseMoisture" -> findFact("Method to increaseMoisture", name);
+            case "increaseHumidity" -> findFact("Method to increase humidity.", name);
+            case "increaseMoisture" -> findFact("Method to increase moisture.", name);
             default -> false;
         };
-        boolean itemFound = findItem(name, type);
+        boolean itemFound = findItem(name);
 
         if (!itemFound) {
             outputHandler.simulationOutput("improveEnvironment",
@@ -344,7 +343,7 @@ public class TerraBot {
                 soil.setOrganicMatter(Entity.roundScore(newOrganicMatter));
 
                 outputHandler.simulationOutput("improveEnvironment",
-                        String.format("The %s was successfully fertilized using %s", soil.getName(), name),
+                        String.format("The soil was successfully fertilized using %s", name),
                         timestamp);
             }
             case "increaseHumidity" -> {
@@ -353,7 +352,7 @@ public class TerraBot {
                 air.setHumidity(Entity.roundScore(newHumidity));
 
                 outputHandler.simulationOutput("improveEnvironment",
-                        String.format("The soil was successfully increased using %s", name),
+                        String.format("The humidity was successfully increased using %s", name),
                         timestamp);
             }
             case "increaseMoisture" -> {
@@ -384,12 +383,21 @@ public class TerraBot {
         return false;
     }
 
-    private boolean findItem(String name, String type) {
+    private boolean findItem(String name) {
         for (Entity item : inventory) {
-            if (item.getName().equals(name) && item.getType().equals(type)) {
+            if (item.getName().equals(name)) {
                 return true;
             }
         }
         return false;
+    }
+
+    private boolean checkIfUnique(String components, String subject) {
+        ArrayList<String> currentFacts = facts.get(components);
+        if (currentFacts == null || currentFacts.isEmpty()) {
+            return true;
+        }
+
+        return !currentFacts.contains(subject);
     }
 }

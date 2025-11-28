@@ -29,8 +29,8 @@ public class TundraSoil extends Soil {
 
     @Override
     public double computeBlockProbability() {
-        double score = (50 - permafrostDepth) / 50 * 100;
-        return Entity.roundScore(Entity.normalizeScore(score));
+        return (50 - permafrostDepth) / 50 * 100;
+//        return Entity.roundScore(Entity.normalizeScore(score));
     }
 
     @Override

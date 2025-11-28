@@ -41,11 +41,9 @@ public abstract class Plant extends Entity {
             } else if (maturity == MaturityLevel.OLD_LEVEL) {
                 this.bonusOxygen = OLD_OXYGEN;
             }
-
-            return maturity == MaturityLevel.DEAD_LEVEL;
         }
 
-        return false;
+        return maturity == MaturityLevel.DEAD_LEVEL;
     }
 
     public void interactWith(Air air) {

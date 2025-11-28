@@ -29,8 +29,8 @@ public class DesertSoil extends Soil {
 
     @Override
     public double computeBlockProbability() {
-        double score = (100 - super.getWaterRetention() + salinity) / 100 * 100;
-        return Entity.roundScore(Entity.normalizeScore(score));
+        return (100 - super.getWaterRetention() + salinity) / 100 * 100;
+//        return Entity.roundScore(Entity.normalizeScore(score));
     }
 
     @Override

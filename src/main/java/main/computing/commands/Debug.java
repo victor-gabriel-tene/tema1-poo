@@ -8,8 +8,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 public class Debug {
-    private Simulation simulation;
-    private OutputHandler outputHandler;
+    private final Simulation simulation;
+    private final OutputHandler outputHandler;
 
     public Debug(Simulation simulation) {
         this.simulation = simulation;
@@ -48,11 +48,13 @@ public class Debug {
             return;
         }
 
+        int territoryX = simulation.getTerritoryX();
+        int territoryY = simulation.getTerritoryY();
         Cell[][] map = simulation.getMap();
 
-        int[][] entityCount = new int[map.length][map[0].length];
-        for (int x = 0; x < map.length; x++) {
-            for (int y = 0; y < map[x].length; y++) {
+        int[][] entityCount = new int[territoryX][territoryY];
+        for (int x = 0; x < territoryX; x++) {
+            for (int y = 0; y < territoryY; y++) {
                 int hasWater = (map[x][y].getWater() != null ? 1 : 0);
                 int hasAnimal = (map[x][y].getAnimal() != null ? 1 : 0);
                 int hasPlant =  (map[x][y].getPlant() != null ? 1 : 0);
@@ -60,16 +62,16 @@ public class Debug {
             }
         }
 
-        double[][] airQuality = new double[map.length][map[0].length];
-        for (int x = 0; x < map.length; x++) {
-            for (int y = 0; y < map[x].length; y++) {
+        double[][] airQuality = new double[territoryX][territoryY];
+        for (int x = 0; x < territoryX; x++) {
+            for (int y = 0; y < territoryY; y++) {
                 airQuality[x][y] = map[x][y].getAir().getAirQuality();
             }
         }
 
-        double[][] soilQuality = new double[map.length][map[0].length];
-        for (int x = 0; x < map.length; x++) {
-            for (int y = 0; y < map[x].length; y++) {
+        double[][] soilQuality = new double[territoryX][territoryY];
+        for (int x = 0; x < territoryX; x++) {
+            for (int y = 0; y < territoryY; y++) {
                 soilQuality[x][y] = map[x][y].getSoil().getSoilQuality();
             }
         }
