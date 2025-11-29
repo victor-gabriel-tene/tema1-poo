@@ -5,24 +5,35 @@ import lombok.Setter;
 import main.entities.Air;
 import main.entities.Entity;
 
+/**
+ * Implements the tropical air type.
+ */
 @Getter
 @Setter
-public class TropicalAir extends Air {
+public final class TropicalAir extends Air {
     private double co2Level;
+    private final int tropicalMaxScore = 82;
 
-    public TropicalAir(String type, String name, double mass, double humidity, double temperature, double oxygenLevel,
-                       double co2Level) {
+    public TropicalAir(final String type, final String name, final double mass,
+                       final double humidity, final double temperature, final double oxygenLevel,
+                       final double co2Level) {
         super(type, name, mass, humidity, temperature, oxygenLevel);
         this.co2Level = co2Level;
 
         super.setAirQuality(this.computeAirQuality());
-        super.setMaxScore(82);
+        super.setMaxScore(tropicalMaxScore);
         super.setToxicityAQ(super.computeToxicity());
     }
 
     @Override
     public double computeAirQuality() {
-        double score = (super.getOxygenLevel() * 2) + (super.getHumidity() * 0.5) - (co2Level * 0.01);
+        final double oxygenLevelQuotient = 2;
+        final double humidityQuotient = 0.5;
+        final double co2LevelQuotient = 0.01;
+
+        double score = (super.getOxygenLevel() * oxygenLevelQuotient)
+                + (super.getHumidity() * humidityQuotient)
+                - (co2Level * co2LevelQuotient);
         return Entity.roundScore(Entity.normalizeScore(score));
     }
 

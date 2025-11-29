@@ -5,13 +5,17 @@ import lombok.Setter;
 import main.entities.Entity;
 import main.entities.Soil;
 
+/**
+ * Implements the desert soil type.
+ */
 @Getter
 @Setter
-public class DesertSoil extends Soil {
+public final class DesertSoil extends Soil {
     private double salinity;
 
-    public DesertSoil(String type, String name, double mass, double nitrogen, double waterRetention, double soilpH,
-                     double organicMatter, double salinity) {
+    public DesertSoil(final String type, final String name, final double mass,
+                      final double nitrogen, final double waterRetention, final double soilpH,
+                      final double organicMatter, final double salinity) {
         super(type, name, mass, nitrogen, waterRetention, soilpH, organicMatter);
         this.salinity = salinity;
 
@@ -21,16 +25,20 @@ public class DesertSoil extends Soil {
 
     @Override
     public double computeSoilQuality() {
-        double score = (super.getNitrogen() * 0.5) +
-                (super.getWaterRetention() * 0.3) -
-                (salinity * 2);
+        final double nitrogenQuotient = 0.5;
+        final double organicMatterQuotient = 0.3;
+        final double salinityQuotient = 2;
+
+        double score = (super.getNitrogen() * nitrogenQuotient)
+                + (super.getWaterRetention() * organicMatterQuotient)
+                - (salinity * salinityQuotient);
         return Entity.roundScore(Entity.normalizeScore(score));
     }
 
     @Override
     public double computeBlockProbability() {
-        return (100 - super.getWaterRetention() + salinity) / 100 * 100;
-//        return Entity.roundScore(Entity.normalizeScore(score));
+        return (MAX_VALUE_INT - super.getWaterRetention() + salinity) / MAX_VALUE_INT
+                * MAX_VALUE_INT;
     }
 
     @Override

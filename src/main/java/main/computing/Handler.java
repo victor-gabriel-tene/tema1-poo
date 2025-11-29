@@ -3,12 +3,19 @@ package main.computing;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import fileio.InputLoader;
 import fileio.CommandInput;
-import main.computing.commands.*;
+import main.computing.commands.Simulation;
+import main.computing.commands.TerraBot;
+import main.computing.commands.Weather;
+import main.computing.commands.Environment;
+import main.computing.commands.Printer;
 import main.computing.io.InputHandler;
 import main.computing.io.OutputHandler;
 
 import java.util.ArrayList;
 
+/**
+ * Handles the execution and flow of the entire application.
+ */
 public final class Handler {
     private final InputLoader inputLoader;
     private final ArrayNode output;
@@ -18,6 +25,9 @@ public final class Handler {
         this.output = output;
     }
 
+    /**
+     * Handles the input, processes the data and generates the output.
+     */
     public void run() {
         InputHandler inputHandler = new InputHandler(inputLoader);
         OutputHandler outputHandler = new OutputHandler(output);
@@ -27,7 +37,7 @@ public final class Handler {
         int commandId = 0;
 
         Simulation simulation = new Simulation(inputHandler, outputHandler);
-        Debug debug = new Debug(simulation);
+        Printer printer = new Printer(simulation);
         TerraBot terraBot = new TerraBot(simulation);
         Weather weather = new Weather(simulation);
         Environment environment = new Environment(simulation);
@@ -46,16 +56,16 @@ public final class Handler {
             switch (commandInput.getCommand()) {
                 case "startSimulation":
                     simulation.startSimulation(timestamp);
-                    debug = new Debug(simulation);
+                    printer = new Printer(simulation);
                     terraBot = new TerraBot(simulation);
                     weather = new Weather(simulation);
                     environment = new Environment(simulation);
                     break;
                 case "printEnvConditions":
-                    debug.printEnvConditions(timestamp, terraBot.getX(), terraBot.getY());
+                    printer.printEnvConditions(timestamp, terraBot.getX(), terraBot.getY());
                     break;
                 case "printMap":
-                    debug.printMap(timestamp);
+                    printer.printMap(timestamp);
                     break;
                 case "moveRobot":
                     terraBot.moveRobot(timestamp);
@@ -64,7 +74,7 @@ public final class Handler {
                     terraBot.rechargeBattery(timestamp, commandInput);
                     break;
                 case "getEnergyStatus":
-                    debug.getEnergyStatus(timestamp);
+                    printer.getEnergyStatus(timestamp);
                     break;
                 case "changeWeatherConditions":
                     weather.changeWeatherConditions(timestamp, commandInput);
@@ -76,7 +86,8 @@ public final class Handler {
                     terraBot.learnFact(timestamp, commandInput);
                     break;
                 case "printKnowledgeBase":
-                    debug.printKnowledgeBase(timestamp, terraBot.getInventory(), terraBot.getFacts());
+                    printer.printKnowledgeBase(timestamp,
+                            terraBot.getInventory(), terraBot.getFacts());
                     break;
                 case "improveEnvironment":
                     terraBot.improveEnvironment(timestamp, commandInput);

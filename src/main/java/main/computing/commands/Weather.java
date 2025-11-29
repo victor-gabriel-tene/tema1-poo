@@ -5,7 +5,10 @@ import main.computing.io.OutputHandler;
 import main.computing.map.Cell;
 import main.entities.Air;
 
-public class Weather {
+/**
+ * Manages the weather conditions and any changes regarding them.
+ */
+public final class Weather {
     private final Simulation simulation;
     private final OutputHandler outputHandler;
 
@@ -15,12 +18,17 @@ public class Weather {
     private int polarTimestamp;
     private int tropicalTimestamp;
 
-    public Weather(Simulation simulation) {
+    public Weather(final Simulation simulation) {
         this.simulation = simulation;
         this.outputHandler = simulation.getOutputHandler();
     }
 
-    private void updateAirQuality(String type, double airQualityModifier) {
+    /**
+     * Updates the air quality using the modifier for all cells that have the specified air type
+     * @param type the air type of the cells that are to be updated
+     * @param airQualityModifier the value to be added to the current air quality of the cells
+     */
+    private void updateAirQuality(final String type, final double airQualityModifier) {
         int territoryX = simulation.getTerritoryX();
         int territoryY = simulation.getTerritoryY();
         Cell[][] map = simulation.getMap();
@@ -39,7 +47,12 @@ public class Weather {
         }
     }
 
-    private void resetAirQuality(String type) {
+    /**
+     * Recalculates the air quality using the basic formula for all cells that have the specified
+     * air type
+     * @param type the air type of the cells that are to be updated
+     */
+    private void resetAirQuality(final String type) {
         int territoryX = simulation.getTerritoryX();
         int territoryY = simulation.getTerritoryY();
         Cell[][] map = simulation.getMap();
@@ -57,7 +70,12 @@ public class Weather {
         }
     }
 
-    public void changeWeatherConditions(int timestamp, CommandInput commandInput) {
+    /**
+     * Changes the air quality of cells based on the type of storm happening.
+     * @param timestamp the timestamp of the current command
+     * @param commandInput the command data
+     */
+    public void changeWeatherConditions(final int timestamp, final CommandInput commandInput) {
         if (!simulation.isStarted()) {
             outputHandler.simulationOutput("changeWeatherConditions",
                     "ERROR: Simulation not started. Cannot perform action",
@@ -77,32 +95,37 @@ public class Weather {
             case "desertStorm":
                 desertTimestamp = timestamp + 2;
                 boolean desertStorm = commandInput.isDesertStorm();
-                updateAirQuality("DesertAir", -(desertStorm ? 30 : 0));
+                final int desertStormValue = 30;
+                updateAirQuality("DesertAir", -(desertStorm ? desertStormValue : 0));
                 break;
             case "peopleHiking":
                 mountainTimestamp = timestamp + 2;
                 int numberOfHikers = commandInput.getNumberOfHikers();
-                updateAirQuality("MountainAir", -(numberOfHikers * 0.1));
+                final double mountainStormValue = 0.1;
+                updateAirQuality("MountainAir", -(numberOfHikers * mountainStormValue));
                 break;
             case "newSeason":
                 temperateTimestamp = timestamp + 2;
                 String season = commandInput.getSeason();
-                double seasonPenalty = season.equalsIgnoreCase("Spring") ? 15 : 0;
+                final int temperateStormValue = 15;
+                double seasonPenalty = season.equalsIgnoreCase("Spring") ? temperateStormValue : 0;
                 updateAirQuality("TemperateAir", -seasonPenalty);
                 break;
             case "polarStorm":
                 polarTimestamp = timestamp + 2;
                 double windSpeed = commandInput.getWindSpeed();
-                updateAirQuality("PolarAir", -(windSpeed * 0.2));
+                final double polarStormValue = 0.2;
+                updateAirQuality("PolarAir", -(windSpeed * polarStormValue));
                 break;
             case "rainfall":
                 tropicalTimestamp = timestamp + 2;
                 double rainfall = commandInput.getRainfall();
-                updateAirQuality("TropicalAir", rainfall * 0.3);
+                final double tropicalStormValue = 0.3;
+                updateAirQuality("TropicalAir", rainfall * tropicalStormValue);
                 break;
             default:
                 outputHandler.simulationOutput("changeWeatherConditions",
-                        "ERROR: The weather change does not affect the environment. Cannot perform action",
+                "ERROR: The weather change does not affect the environment. Cannot perform action",
                         timestamp);
                 return;
         }
@@ -111,7 +134,12 @@ public class Weather {
                 "The weather has changed.", timestamp);
     }
 
-    public void checkWeather(int timestamp) {
+    /**
+     * Checks whether the storm has finished and resets the air quality of the cells that were
+     * affected by the storm.
+     * @param timestamp the timestamp of the current weather interaction
+     */
+    public void checkWeather(final int timestamp) {
         if (timestamp >= desertTimestamp) {
             resetAirQuality("DesertAir");
         }

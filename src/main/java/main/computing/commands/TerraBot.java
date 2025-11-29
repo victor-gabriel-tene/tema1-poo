@@ -4,11 +4,22 @@ import fileio.CommandInput;
 import lombok.Getter;
 import main.computing.io.OutputHandler;
 import main.computing.map.Cell;
-import main.entities.*;
+import main.entities.Entity;
+import main.entities.Air;
+import main.entities.Soil;
+import main.entities.Water;
+import main.entities.Plant;
+import main.entities.Animal;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 
+import static main.computing.commands.Simulation.isInsideMap;
+
+/**
+ * Implements the functionality of the TerraBot.
+ * Stores the inventory of scanned objects and the database of learned facts.
+ */
 @Getter
 public class TerraBot {
     private final Simulation simulation;
@@ -20,18 +31,19 @@ public class TerraBot {
     private final ArrayList<Entity> inventory;
     private final HashMap<String, ArrayList<String>> facts;
 
-    public TerraBot(Simulation simulation) {
+    public TerraBot(final Simulation simulation) {
         this.simulation = simulation;
         this.outputHandler = simulation.getOutputHandler();
         this.inventory = new ArrayList<>();
         this.facts = new HashMap<>();
     }
 
-    private static boolean isInsideMap(int x, int y, int size1, int size2) {
-        return x >= 0 && y >= 0 && x < size1 && y < size2;
-    }
-
-    public void moveRobot(int timestamp) {
+    /**
+     * Computes the scores for the adjacent cells and determines which has the best score.
+     * Moves the robot to the newly found cell, consuming energy.
+     * @param timestamp the timestamp of the current command
+     */
+    public void moveRobot(final int timestamp) {
         if (!simulation.isStarted()) {
             outputHandler.simulationOutput("moveRobot",
                     "ERROR: Simulation not started. Cannot perform action",
@@ -46,11 +58,10 @@ public class TerraBot {
         }
 
         final int directionCount = 4;
-        final int[] directionX = { 0, 1, 0, -1 };
-        final int[] directionY = { 1, 0, -1, 0 };
+        final int[] directionX = {0, 1, 0, -1};
+        final int[] directionY = {1, 0, -1, 0};
 
         int battery = simulation.getEnergyPoints();
-
         int territoryX = simulation.getTerritoryX();
         int territoryY = simulation.getTerritoryY();
         Cell[][] map = simulation.getMap();
@@ -114,11 +125,18 @@ public class TerraBot {
         this.x = bestX;
         this.y = bestY;
 
-        String output = String.format("The robot has successfully moved to position (%d, %d).", this.x, this.y);
+        String output = String.format("The robot has successfully moved to position (%d, %d).",
+                this.x, this.y);
         outputHandler.simulationOutput("moveRobot", output, timestamp);
     }
 
-    public void rechargeBattery(int timestamp, CommandInput commandInput) {
+    /**
+     * Recharges the TerraBot's battery by the specified amount.
+     * While the TerraBot is charging, the entire simulation is halted.
+     * @param timestamp the timestamp of the current command
+     * @param commandInput the command data regarding the charging time
+     */
+    public void rechargeBattery(final int timestamp, final CommandInput commandInput) {
         if (!simulation.isStarted()) {
             outputHandler.simulationOutput("rechargeBattery",
                     "ERROR: Simulation not started. Cannot perform action",
@@ -142,7 +160,12 @@ public class TerraBot {
                 timestamp);
     }
 
-    public void scanObject(int timestamp, CommandInput commandInput) {
+    /**
+     * Scans an entity based on color, smell and sound.
+     * @param timestamp the timestamp of the current command
+     * @param commandInput the command data regarding the color, smell and sound of the entity
+     */
+    public void scanObject(final int timestamp, final CommandInput commandInput) {
         if (!simulation.isStarted()) {
             outputHandler.simulationOutput("scanObject",
                     "ERROR: Simulation not started. Cannot perform action",
@@ -171,6 +194,7 @@ public class TerraBot {
         Cell[][] map = simulation.getMap();
 
         if (color.equals("none") && smell.equals("none") && sound.equals("none")) {
+            // the entity to be scanned is Water
             Water water = map[x][y].getWater();
 
             if (water == null) {
@@ -188,6 +212,7 @@ public class TerraBot {
                     "The scanned object is water.",
                     timestamp);
         } else if (!color.equals("none") && !smell.equals("none") && sound.equals("none")) {
+            // the entity to be scanned is a Plant
             Plant plant = map[x][y].getPlant();
 
             if (plant == null) {
@@ -205,6 +230,7 @@ public class TerraBot {
                     "The scanned object is a plant.",
                     timestamp);
         } else if (!color.equals("none") && !smell.equals("none") && !sound.equals("none")) {
+            // the entity to be scanned is an Animal
             Animal animal = map[x][y].getAnimal();
 
             if (animal == null) {
@@ -224,7 +250,13 @@ public class TerraBot {
         }
     }
 
-    public void learnFact(int timestamp, CommandInput commandInput) {
+    /**
+     * Adds the 'subject' of the fact as the value of the 'components' key in the TerraBot's facts
+     * database.
+     * @param timestamp the timestamp of the current command
+     * @param commandInput the command data regarding the subject and components of the fact
+     */
+    public void learnFact(final int timestamp, final CommandInput commandInput) {
         if (!simulation.isStarted()) {
             outputHandler.simulationOutput("learnFact",
                     "ERROR: Simulation not started. Cannot perform action",
@@ -277,7 +309,12 @@ public class TerraBot {
                 timestamp);
     }
 
-    public void improveEnvironment(int timestamp, CommandInput commandInput) {
+    /**
+     * Improves the environment (the air or the soil) based on the improvement type given.
+     * @param timestamp the timestamp of the current command
+     * @param commandInput the command data regarding the improvement type and the subject name
+     */
+    public void improveEnvironment(final int timestamp, final CommandInput commandInput) {
         if (!simulation.isStarted()) {
             outputHandler.simulationOutput("improveEnvironment",
                     "ERROR: Simulation not started. Cannot perform action",
@@ -327,10 +364,11 @@ public class TerraBot {
 
         simulation.setEnergyPoints(battery - improvementCost);
         Cell[][] map = simulation.getMap();
-        switch(improvementType) {
+        switch (improvementType) {
             case "plantVegetation" -> {
                 Air air = map[x][y].getAir();
-                double newOxygenLevel = air.getOxygenLevel() + 0.3;
+                final double plantImprovementScore = 0.3;
+                double newOxygenLevel = air.getOxygenLevel() + plantImprovementScore;
                 air.setOxygenLevel(Entity.roundScore(newOxygenLevel));
 
                 outputHandler.simulationOutput("improveEnvironment",
@@ -339,7 +377,8 @@ public class TerraBot {
             }
             case "fertilizeSoil" -> {
                 Soil soil = map[x][y].getSoil();
-                double newOrganicMatter = soil.getOrganicMatter() + 0.3;
+                final double soilImprovementScore = 0.3;
+                double newOrganicMatter = soil.getOrganicMatter() + soilImprovementScore;
                 soil.setOrganicMatter(Entity.roundScore(newOrganicMatter));
 
                 outputHandler.simulationOutput("improveEnvironment",
@@ -348,7 +387,8 @@ public class TerraBot {
             }
             case "increaseHumidity" -> {
                 Air air = map[x][y].getAir();
-                double newHumidity = air.getHumidity() + 0.2;
+                final double humidityImprovementScore = 0.2;
+                double newHumidity = air.getHumidity() + humidityImprovementScore;
                 air.setHumidity(Entity.roundScore(newHumidity));
 
                 outputHandler.simulationOutput("improveEnvironment",
@@ -357,18 +397,25 @@ public class TerraBot {
             }
             case "increaseMoisture" -> {
                 Soil soil = map[x][y].getSoil();
-                double newWaterRetention = soil.getWaterRetention() + 0.2;
+                final double  moistureImprovementScore = 0.2;
+                double newWaterRetention = soil.getWaterRetention() + moistureImprovementScore;
                 soil.setWaterRetention(Entity.roundScore(newWaterRetention));
 
                 outputHandler.simulationOutput("improveEnvironment",
                         String.format("The moisture was successfully increased using %s", name),
                         timestamp);
             }
-            default -> {}
+            default -> { }
         }
     }
 
-    private boolean findFact(String subject, String component) {
+    /**
+     * Finds the fact described by the subject and the component in the TerraBot's database.
+     * @param subject the subject of the searched fact
+     * @param component the component of the searched fact
+     * @return true if the fact was found in the TerraBot's database, false otherwise
+     */
+    private boolean findFact(final String subject, final String component) {
         ArrayList<String> currentFacts = facts.get(component);
         if (currentFacts == null || currentFacts.isEmpty()) {
             return false;
@@ -383,7 +430,12 @@ public class TerraBot {
         return false;
     }
 
-    private boolean findItem(String name) {
+    /**
+     * Finds an Entity in the TerraBot's inventory.
+     * @param name the name of the Entity
+     * @return true if the Entity is found in the TerraBot's inventory, false otherwise
+     */
+    private boolean findItem(final String name) {
         for (Entity item : inventory) {
             if (item.getName().equals(name)) {
                 return true;
@@ -392,8 +444,14 @@ public class TerraBot {
         return false;
     }
 
-    private boolean checkIfUnique(String components, String subject) {
-        ArrayList<String> currentFacts = facts.get(components);
+    /**
+     * Checks whether the given fact is already in the TerraBot's database
+     * @param component the component of the fact
+     * @param subject the subject of the fact
+     * @return true if the given fact isn't found in the TerraBot's database, false otherwise
+     */
+    private boolean checkIfUnique(final String component, final String subject) {
+        ArrayList<String> currentFacts = facts.get(component);
         if (currentFacts == null || currentFacts.isEmpty()) {
             return true;
         }

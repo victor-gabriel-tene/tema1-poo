@@ -2,10 +2,16 @@ package main.entities.planttypes;
 
 import main.entities.Plant;
 
-public class Moss extends Plant {
-    public Moss(String type, String name, double mass) {
+/**
+ * Implements the moss plant type.
+ */
+public final class Moss extends Plant {
+    private final double baseOxygenValue = 0.8;
+    private final double blockProbabilityValue = 0.4;
+
+    public Moss(final String type, final String name, final double mass) {
         super(type, name, mass);
-        super.setBaseOxygen(0.8);
-        super.setBlockProbability(0.4);
+        super.setBaseOxygen(baseOxygenValue);
+        super.setBlockProbability(blockProbabilityValue);
     }
 }

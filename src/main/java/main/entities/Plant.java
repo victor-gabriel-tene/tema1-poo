@@ -3,6 +3,9 @@ package main.entities;
 import lombok.Getter;
 import lombok.Setter;
 
+/**
+ * Implements the Plant entity.
+ */
 @Getter
 @Setter
 public abstract class Plant extends Entity {
@@ -19,34 +22,43 @@ public abstract class Plant extends Entity {
     private MaturityLevel maturity;
     private double growthFactor = 0.0;
 
-    private final double YOUNG_OXYGEN = 0.2;
-    private final double MATURE_OXYGEN = 0.7;
-    private final double OLD_OXYGEN = 0.4;
+    private final double youngOxygen = 0.2;
+    private final double matureOxygen = 0.7;
+    private final double oldOxygen = 0.4;
 
     private static final double GROWTH_THRESHOLD = 1.0;
+    public static final double PLANT_GROWTH_RATE = 0.2;
 
-    public Plant(String type, String name, double mass) {
+    public Plant(final String type, final String name, final double mass) {
         super(type, name, mass);
-        this.bonusOxygen = YOUNG_OXYGEN;
+        this.bonusOxygen = youngOxygen;
         this.maturity = MaturityLevel.YOUNG_LEVEL;
     }
 
+    /**
+     * Checks whether the plant is dead.
+     * @return true if the plant is dead, false otherwise.
+     */
     public boolean isDead() {
         if (this.growthFactor >= GROWTH_THRESHOLD) {
             this.growthFactor = 0.0;
             maturity = MaturityLevel.values()[maturity.ordinal() + 1];
 
             if (maturity == MaturityLevel.MATURE_LEVEL) {
-                this.bonusOxygen = MATURE_OXYGEN;
+                this.bonusOxygen = matureOxygen;
             } else if (maturity == MaturityLevel.OLD_LEVEL) {
-                this.bonusOxygen = OLD_OXYGEN;
+                this.bonusOxygen = oldOxygen;
             }
         }
 
         return maturity == MaturityLevel.DEAD_LEVEL;
     }
 
-    public void interactWith(Air air) {
+    /**
+     * Implements the Plant -> Air interaction.
+     * @param air the air that interacts with the plant
+     */
+    public void interactWith(final Air air) {
         double newOxygenLevel = air.getOxygenLevel() + baseOxygen + bonusOxygen;
         air.setOxygenLevel(Entity.roundScore(newOxygenLevel));
     }

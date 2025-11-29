@@ -3,21 +3,36 @@ package main.computing.io;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import main.computing.map.Cell;
-import main.entities.*;
+import main.entities.Entity;
+import main.entities.Air;
+import main.entities.Soil;
+import main.entities.Water;
+import main.entities.Plant;
+import main.entities.Animal;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 
 import static main.Main.MAPPER;
 
-public class OutputHandler {
+/**
+ * Implements the methods used for generating the output in JSON format using Jackson for different
+ * specific commands.
+ */
+public final class OutputHandler {
     private ArrayNode output;
 
-    public OutputHandler(ArrayNode output) {
+    public OutputHandler(final ArrayNode output) {
         this.output = output;
     }
 
-    public void simulationOutput(String command, String message, int timestamp) {
+    /**
+     * Generates the output for a normal command.
+     * @param command the command that demanded the output
+     * @param message the message associated with the command
+     * @param timestamp the timestamp of the current command
+     */
+    public void simulationOutput(final String command, final String message, final int timestamp) {
         ObjectNode rootNode = MAPPER.createObjectNode();
 
         rootNode.put("command", command);
@@ -27,14 +42,19 @@ public class OutputHandler {
         output.add(rootNode);
     }
 
-    public void printEnvConditionsOutput(int timestamp, Cell cell) {
+    /**
+     * Generates the output for the printEnvConditions command.
+     * @param timestamp the timestamp of the current command
+     * @param cell the cell whose data is to be printed
+     */
+    public void printEnvConditionsOutput(final int timestamp, final Cell cell) {
         ObjectNode rootNode = MAPPER.createObjectNode();
 
         rootNode.put("command", "printEnvConditions");
 
         ObjectNode outputNode = MAPPER.createObjectNode();
 
-        // Soil
+        // adding the soil data to the output
         Soil soil = cell.getSoil();
         if (soil != null) {
             ObjectNode soilNode = MAPPER.createObjectNode();
@@ -48,12 +68,13 @@ public class OutputHandler {
             soilNode.put("organicMatter", soil.getOrganicMatter());
             soilNode.put("soilQuality", soil.getSoilQuality());
 
-            soilNode.put(soil.getSpecificPropertyName(), Double.parseDouble(soil.getSpecificPropertyValue()));
+            soilNode.put(soil.getSpecificPropertyName(),
+                    Double.parseDouble(soil.getSpecificPropertyValue()));
 
             outputNode.set("soil", soilNode);
         }
 
-        // Plants
+        // adding the plant data to the output
         Plant plant = cell.getPlant();
         if (plant != null) {
             ObjectNode plantNode = MAPPER.createObjectNode();
@@ -65,7 +86,7 @@ public class OutputHandler {
             outputNode.set("plants", plantNode);
         }
 
-        // Animals
+        // adding the animal data to the output
         Animal animal = cell.getAnimal();
         if (animal != null) {
             ObjectNode animalNode = MAPPER.createObjectNode();
@@ -77,7 +98,7 @@ public class OutputHandler {
             outputNode.set("animals", animalNode);
         }
 
-        // Water
+        // adding the water data to the output
         Water water = cell.getWater();
         if (water != null) {
             ObjectNode waterNode = MAPPER.createObjectNode();
@@ -89,7 +110,7 @@ public class OutputHandler {
             outputNode.set("water", waterNode);
         }
 
-        // Air
+        // adding the air data to the output
         Air air = cell.getAir();
         if (air != null) {
             ObjectNode airNode = MAPPER.createObjectNode();
@@ -102,10 +123,16 @@ public class OutputHandler {
             airNode.put("oxygenLevel", air.getOxygenLevel());
             airNode.put("airQuality", air.getAirQuality());
 
+            /*
+                DesertAir demands the storm value (whether a storm is happening at that timestamp)
+                as its specific property
+            */
             if (air.getType().equals("DesertAir")) {
-                airNode.put(air.getSpecificPropertyName(), Boolean.parseBoolean(air.getSpecificPropertyValue()));
+                airNode.put(air.getSpecificPropertyName(),
+                        Boolean.parseBoolean(air.getSpecificPropertyValue()));
             } else {
-                airNode.put(air.getSpecificPropertyName(), Double.parseDouble(air.getSpecificPropertyValue()));
+                airNode.put(air.getSpecificPropertyName(),
+                        Double.parseDouble(air.getSpecificPropertyValue()));
             }
 
             outputNode.set("air", airNode);
@@ -117,7 +144,15 @@ public class OutputHandler {
         output.add(rootNode);
     }
 
-    public void printMapOutput(int timestamp, int[][] entityCount, double[][] airQuality, double[][] soilQuality) {
+    /**
+     * Generates the output for the printMap command.
+     * @param timestamp the timestamp of the current command
+     * @param entityCount a matrix storing the number of entities on each map cell
+     * @param airQuality a matrix storing the air quality score of each map cell
+     * @param soilQuality a matrix storing the soil quality score of each map cell
+     */
+    public void printMapOutput(final int timestamp, final int[][] entityCount,
+                               final double[][] airQuality, final double[][] soilQuality) {
         ObjectNode rootNode = MAPPER.createObjectNode();
 
         rootNode.put("command", "printMap");
@@ -146,8 +181,14 @@ public class OutputHandler {
         output.add(rootNode);
     }
 
-    public void knowledgeBaseOutput(int timestamp, ArrayList<Entity> inventory,
-                                    HashMap<String, ArrayList<String>> knowledgeBase) {
+    /**
+     * Generates the output for the printKnowledgeBase command.
+     * @param timestamp the timestamp of the current command
+     * @param inventory the TerraBot's inventory storing all the entities that were scanned so far
+     * @param knowledgeBase the TerraBot's database storing all the facts that were learned so far
+     */
+    public void knowledgeBaseOutput(final int timestamp, final ArrayList<Entity> inventory,
+                                    final HashMap<String, ArrayList<String>> knowledgeBase) {
         ObjectNode rootNode = MAPPER.createObjectNode();
         ArrayNode outputNode =  MAPPER.createArrayNode();
 

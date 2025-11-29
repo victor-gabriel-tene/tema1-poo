@@ -2,21 +2,30 @@ package main.computing.commands;
 
 import main.computing.io.OutputHandler;
 import main.computing.map.Cell;
-import main.entities.*;
+import main.entities.Entity;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 
-public class Debug {
+/**
+ * Implements all commands used for printing information.
+ */
+public final class Printer {
     private final Simulation simulation;
     private final OutputHandler outputHandler;
 
-    public Debug(Simulation simulation) {
+    public Printer(final Simulation simulation) {
         this.simulation = simulation;
         this.outputHandler = simulation.getOutputHandler();
     }
 
-    public void printEnvConditions(int timestamp, int x, int y) {
+    /**
+     * Prints the data about each entity (air, soil, water, plant, animal) from cell (x, y).
+     * @param timestamp the timestamp of the current command
+     * @param x the x-coordinate of the cell
+     * @param y the y-coordinate of the cell
+     */
+    public void printEnvConditions(final int timestamp, final int x, final int y) {
         if (!simulation.isStarted()) {
             outputHandler.simulationOutput("printEnvConditions",
                     "ERROR: Simulation not started. Cannot perform action",
@@ -34,7 +43,11 @@ public class Debug {
         outputHandler.printEnvConditionsOutput(timestamp, map[x][y]);
     }
 
-    public void printMap(int timestamp) {
+    /**
+     * Prints the number of entities, the air quality and the soil quality of each cell of the map.
+     * @param timestamp the timestamp of the current command
+     */
+    public void printMap(final int timestamp) {
         if (!simulation.isStarted()) {
             outputHandler.simulationOutput("printMap",
                     "ERROR: Simulation not started. Cannot perform action",
@@ -79,7 +92,11 @@ public class Debug {
         outputHandler.printMapOutput(timestamp, entityCount, airQuality, soilQuality);
     }
 
-    public void getEnergyStatus(int timestamp) {
+    /**
+     * Prints the TerraBot's remaining battery capacity.
+     * @param timestamp the timestamp of the current command
+     */
+    public void getEnergyStatus(final int timestamp) {
         if (!simulation.isStarted()) {
             outputHandler.simulationOutput("getEnergyStatus",
                     "ERROR: Simulation not started. Cannot perform action",
@@ -98,8 +115,14 @@ public class Debug {
         outputHandler.simulationOutput("getEnergyStatus", output, timestamp);
     }
 
-    public void printKnowledgeBase(int timestamp, ArrayList<Entity> inventory,
-                                   HashMap<String, ArrayList<String>> knowledgeBase) {
+    /**
+     * Prints the TerraBot's database where the learned facts are stored.
+     * @param timestamp the timestamp of the current command
+     * @param inventory the TerraBot's inventory storing all the entities that were scanned so far
+     * @param knowledgeBase the TerraBot's database storing all the facts that were learned so far
+     */
+    public void printKnowledgeBase(final int timestamp, final ArrayList<Entity> inventory,
+                                   final HashMap<String, ArrayList<String>> knowledgeBase) {
         if (!simulation.isStarted()) {
             outputHandler.simulationOutput("learnFact",
                     "ERROR: Simulation not started. Cannot perform action",

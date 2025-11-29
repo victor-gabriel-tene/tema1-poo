@@ -2,10 +2,13 @@ package main.entities.animaltypes;
 
 import main.entities.Animal;
 
-public class Detritivores extends Animal {
+/**
+ * Implements the detritivores animal type.
+ */
+public final class Detritivores extends Animal {
     private final int probability = 90;
 
-    public Detritivores(String type, String name, double mass) {
+    public Detritivores(final String type, final String name, final double mass) {
         super(type, name, mass);
         super.setAttackProbability(computeAttackProbability(probability));
     }

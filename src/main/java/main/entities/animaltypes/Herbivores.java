@@ -2,12 +2,14 @@ package main.entities.animaltypes;
 
 import main.entities.Animal;
 
-public class Herbivores extends Animal {
+/**
+ * Implements the herbivore animal type.
+ */
+public final class Herbivores extends Animal {
     private final int probability = 85;
 
-    public Herbivores(String type, String name, double mass) {
+    public Herbivores(final String type, final String name, final double mass) {
         super(type, name, mass);
         super.setAttackProbability(computeAttackProbability(probability));
     }
 }
-

@@ -2,10 +2,16 @@ package main.entities.planttypes;
 
 import main.entities.Plant;
 
-public class GymnospermsPlant extends Plant {
-    public GymnospermsPlant(String type, String name, double mass) {
+/**
+ * Implements the gymnosperms plant type.
+ */
+public final class GymnospermsPlant extends Plant {
+    private final double baseOxygenValue = 0;
+    private final double blockProbabilityValue = 0.6;
+
+    public GymnospermsPlant(final String type, final String name, final double mass) {
         super(type, name, mass);
-        super.setBaseOxygen(0);
-        super.setBlockProbability(0.6);
+        super.setBaseOxygen(baseOxygenValue);
+        super.setBlockProbability(blockProbabilityValue);
     }
 }

@@ -2,10 +2,16 @@ package main.entities.planttypes;
 
 import main.entities.Plant;
 
-public class FloweringPlant extends Plant {
-    public FloweringPlant(String type, String name, double mass) {
+/**
+ * Implements the flowering plant type.
+ */
+public final class FloweringPlant extends Plant {
+    private final double baseOxygenValue = 6.0;
+    private final double blockProbabilityValue = 0.9;
+
+    public FloweringPlant(final String type, final String name, final double mass) {
         super(type, name, mass);
-        super.setBaseOxygen(6.0);
-        super.setBlockProbability(0.9);
+        super.setBaseOxygen(baseOxygenValue);
+        super.setBlockProbability(blockProbabilityValue);
     }
 }
