@@ -43,8 +43,10 @@ public class Environment {
                 timestamp % 2 == water.getScanTimestamp() % 2
         ) {
             water.interactWith(air);
-            air.setAirQuality(air.computeAirQuality());
-            air.setToxicityAQ(air.computeToxicity());
+            if (!air.isStorm()) {
+                air.setAirQuality(air.computeAirQuality());
+                air.setToxicityAQ(air.computeToxicity());
+            }
 
             water.interactWith(soil);
             soil.setSoilQuality(soil.computeSoilQuality());
@@ -70,8 +72,10 @@ public class Environment {
 
         if (plant != null && timestamp > plant.getScanTimestamp()) {
             plant.interactWith(air);
-            air.setAirQuality(air.computeAirQuality());
-            air.setToxicityAQ(air.computeToxicity());
+            if (!air.isStorm()) {
+                air.setAirQuality(air.computeAirQuality());
+                air.setToxicityAQ(air.computeToxicity());
+            }
         }
     }
 
@@ -82,7 +86,7 @@ public class Environment {
             animal.interactWith(soil);
 
             feedAnimal(x, y, timestamp);
-            if (timestamp % 2 == animal.getScanTimestamp() % 2) {
+            if (timestamp % 2 == animal.getScanTimestamp() % 2 && !animal.isMoved()) {
                 moveAnimal(x, y, timestamp);
             }
         }
@@ -203,16 +207,18 @@ public class Environment {
         }
 
         Animal prey = map[finalNewX][finalNewY].getAnimal();
+        animal.setMoved(true);
+        map[finalNewX][finalNewY].setAnimal(animal);
+        map[x][y].setAnimal(null);
 
         if (animal.isCarnivoreOrParasite() && prey != null) {
             double newMass = animal.getMass() + prey.getMass();
             animal.setMass(Entity.roundScore(newMass));
             animal.setOrganicMatterToAdd(0.5);
             animal.setState("well-fed");
+        } else {
+            feedAnimal(finalNewX, finalNewY, timestamp);
         }
-
-        map[finalNewX][finalNewY].setAnimal(animal);
-        map[x][y].setAnimal(null);
     }
 
     private void feedAnimal(int x, int y, int timestamp) {
@@ -265,6 +271,13 @@ public class Environment {
         }
     }
 
+    private void resetAnimal(int x, int y, int timestamp) {
+        Animal animal = map[x][y].getAnimal();
+        if (animal != null && timestamp > animal.getScanTimestamp()) {
+            animal.setMoved(false);
+        }
+    }
+
     public void computeInteractions(int lastTimestamp, int currentTimestamp) {
         int territoryX = simulation.getTerritoryX();
         int territoryY = simulation.getTerritoryY();
@@ -277,6 +290,12 @@ public class Environment {
                     waterInteration(x, y, timestamp);
                     plantInteraction(x, y, timestamp);
                     animalInteraction(x, y, timestamp);
+                }
+            }
+
+            for (int x = 0; x < territoryX; x++) {
+                for (int y = 0; y < territoryY; y++) {
+                    resetAnimal(x, y, timestamp);
                 }
             }
         }

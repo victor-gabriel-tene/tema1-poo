@@ -9,6 +9,7 @@ public class Animal extends Entity {
     private String state;
     private double attackProbability;
     private double organicMatterToAdd = 0.0;
+    private boolean moved =  false;
 
     public Animal(String type, String name, double mass) {
         super(type, name, mass);

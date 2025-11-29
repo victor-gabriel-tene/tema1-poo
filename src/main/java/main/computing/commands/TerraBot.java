@@ -307,7 +307,7 @@ public class TerraBot {
             case "plantVegetation" -> findFact("Method to plant " + name, name);
             case "fertilizeSoil" -> findFact("Method to fertilize with " + name, name);
             case "increaseHumidity" -> findFact("Method to increase humidity.", name);
-            case "increaseMoisture" -> findFact("Method to increase moisture.", name);
+            case "increaseMoisture" -> findFact("Method to increaseMoisture", name);
             default -> false;
         };
         boolean itemFound = findItem(name);
